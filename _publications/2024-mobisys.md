@@ -1,6 +1,8 @@
 ---
 title: "Enabling Hands-Free Voice Assistant Activation on Earphones"
 authors: "Tao Chen, <strong>Yongjie Yang</strong>, Chonghao Qiu, Xiaoran Fan, Xiuzhen Guo, Longfei Shangguan"
-conference: "MobiSys 2024, Tokyo, Japan, June 2024"
-category: "conference"
+conference: "ACM MobiSys 2024, Tokyo, Japan, June 2024"
+venue_short: "MobiSys ’24"
+category: conference
+date: 2024-06-01
 ---

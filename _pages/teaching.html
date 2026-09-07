@@ -17,7 +17,7 @@ author_profile: true
       <div class="teaching__item">
         <h3>{{ post.title }}</h3>
         <p><strong>{{ post.venue }}</strong></p>
-        <p><em>{{ post.location }}</em> ({{ post.date | date: "%B %Y" }})</p>
+        <p><em>{{ post.location }}</em>{% if post.date %} ({{ post.date | date: "%B %Y" }}){% endif %}</p>
         <p>{{ post.content | markdownify }}</p>
       </div>
     {% endfor %}

@@ -12,45 +12,39 @@
   {% assign title = post.title %}
 {% endif %}
 
-<div class="{{ include.type | default: "list" }}__item">
-  <article class="archive__item" itemscope itemtype="http://schema.org/CreativeWork">
-
-    <!-- Display the title -->
-    <h2 class="archive__item-title" itemprop="headline">
-      {% if post.link %}
-        <a href="{{ post.link }}">{{ title }}</a> <a href="{{ base_path }}{{ post.url }}" rel="permalink"><i class="fa fa-link" aria-hidden="true" title="permalink"></i><span class="sr-only">Permalink</span></a>
-      {% else %}
-        <a href="{{ base_path }}{{ post.url }}" rel="permalink">{{ title }}</a>
-      {% endif %}
-    </h2>
-
-    <!-- Display Authors -->
-    {% if post.authors %}
-      <p><strong>Authors:</strong> {{ post.authors }}</p>
+<article class="pub-card{% if post.venue_short == "UIST ’26" %} pub-card--featured{% endif %}" itemscope itemtype="http://schema.org/CreativeWork">
+  <div class="pub-card__top">
+    {% if post.venue_short %}
+      <span class="pub-venue">{{ post.venue_short }}</span>
     {% endif %}
-
-    <!-- Display Conference/Venue -->
-    {% if post.venue %}
-      <p><em>{{ post.venue }}</em></p>
-    {% elsif post.conference %}
-      <p><em>{{ post.conference }}</em></p>
-    {% endif %}
-
-    <!-- Highlight Best Paper Award in Red -->
     {% if post.award %}
-      <p><span style="color: red; font-weight: bold;">{{ post.award }}</span></p>
+      <span class="pub-chip pub-chip--award">{{ post.award }}</span>
     {% endif %}
+  </div>
 
-    <!-- Display Paper and Slides Links -->
-    {% if post.paperurl and post.slidesurl %}
-      <p><a href="{{ post.paperurl }}" target="_blank">📄 Download Paper</a> | <a href="{{ post.slidesurl }}" target="_blank">📊 Download Slides</a></p>
-    {% elsif post.paperurl %}
-      <p><a href="{{ post.paperurl }}" target="_blank">📄 Download Paper</a></p>
-    {% elsif post.slidesurl %}
-      <p><a href="{{ post.slidesurl }}" target="_blank">📊 Download Slides</a></p>
+  <h3 class="archive__item-title" itemprop="headline">
+    {% if post.link %}
+      <a href="{{ post.link }}">{{ title }}</a>
+    {% else %}
+      {{ title }}
     {% endif %}
+  </h3>
 
-    <hr>
+  {% if post.authors %}
+    <p class="pub-authors">{{ post.authors }}</p>
+  {% endif %}
 
-  </article>
-</div>
+  {% if post.venue %}
+    <p class="pub-meta">{{ post.venue }}</p>
+  {% elsif post.conference %}
+    <p class="pub-meta">{{ post.conference }}</p>
+  {% endif %}
+
+  {% if post.paperurl or post.slidesurl %}
+    <p class="pub-meta">
+      {% if post.paperurl %}<a href="{{ post.paperurl }}" target="_blank">Paper</a>{% endif %}
+      {% if post.paperurl and post.slidesurl %} · {% endif %}
+      {% if post.slidesurl %}<a href="{{ post.slidesurl }}" target="_blank">Slides</a>{% endif %}
+    </p>
+  {% endif %}
+</article>

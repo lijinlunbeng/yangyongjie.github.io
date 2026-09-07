@@ -1,73 +1,204 @@
 ---
 permalink: /
-title: "Welcome to Yongjie's Homepage"
-excerpt: "About Me"
+excerpt: "Ph.D. Candidate at the University of Pittsburgh. On the job market for full-time positions."
 author_profile: true
 sitemap: false
-redirect_from: 
+redirect_from:
   - /about/
   - /about.html
 ---
 
+<div class="home" markdown="0">
 
-I am a 4th year Ph.D. student in the Department of Computer Science at the University of Pittsburgh, advised by [Dr. Longfei Shangguan](https://shanggdlk.github.io/) and working closely with [Dr. Tao Chen](https://tachen-cs.github.io/).  I received my M.S. in Electrical and Computer Engineering (ECE) from Boston University and a B.S. in ECE from the University of Massachusetts, Amherst.
+  <p class="home-lead">
+    I am a 5th-year Ph.D. candidate in the Department of Computer Science at the
+    <a href="https://www.cs.pitt.edu/">University of Pittsburgh</a>,
+    advised by <a href="https://shanggdlk.github.io/">Dr. Longfei Shangguan</a>
+    and working closely with <a href="https://tachen-cs.github.io/">Dr. Tao Chen</a>.
+    I received my M.S. in Electrical and Computer Engineering from
+    <a href="https://www.bu.edu/">Boston University</a>
+    and a B.S. in ECE from the
+    <a href="https://www.umass.edu/">University of Massachusetts Amherst</a>.
+  </p>
 
-My research interests lie in mobile computing, signal processing, circuit design, and PCB design, with a focus on applications in human healthcare and interaction. My vision is to develop innovative sensing and computation technologies on commercial mobile, wearable, and customized hardware devices to enhance human convenience, intelligence, health, and safety. Currently, my work focuses on developing novel systems and applications that interact with acoustic signals and physical objects, including pioneering projects in Earable technology.
+  <aside class="job-banner">
+    <span class="job-banner__label">On the job market</span>
+    <p>I am seeking <strong>full-time</strong> research and engineering positions.</p>
+    <p class="job-banner__hint">Please reach me at <a href="mailto:yoy28@pitt.edu">yoy28@pitt.edu</a>.</p>
+  </aside>
 
- 
-<p style="color: MediumSeaGreen; font-style: italic; font-weight: bold;">
-  🚀 I have started my internship at Bosch in Sunnyvale, CA, as a Sensing Hardware Research Engineer Intern.
-</p>
+  <p>
+    My research sits at the intersection of <strong>mobile computing</strong>,
+    <strong>acoustic sensing</strong>, and <strong>wearable systems</strong>.
+    I build sensing and computation technologies on commercial earphones, mobile devices,
+    and custom hardware to improve human health, interaction, and safety.
+    Recent work includes earable interfaces, in-air acoustic gesture sensing,
+    and on-body health monitoring.
+  </p>
 
+  <div class="research-tags">
+    <span>Mobile Computing</span>
+    <span>Earable Sensing</span>
+    <span>Acoustic Signal Processing</span>
+    <span>Wearable Systems</span>
+    <span>Human–Computer Interaction</span>
+    <span>Hardware / PCB Design</span>
+  </div>
 
-[Email](yoy28@pitt.edu)/[Google Scholar](https://scholar.google.com/citations?user=EPop_bEAAAAJ&hl=en)/[Linkedin](https://www.linkedin.com/in/yongjie-yang-60b427183/)
+  <nav class="home-links">
+    <a href="mailto:yoy28@pitt.edu">Email</a>
+    <a href="https://scholar.google.com/citations?user=EPop_bEAAAAJ&amp;hl=en">Google Scholar</a>
+    <a href="https://www.linkedin.com/in/yongjie-yang-60b427183/">LinkedIn</a>
+    <a href="{{ site.baseurl }}/cv/">CV</a>
+  </nav>
 
-News
-======
-_[06/2025]_ I will be attending this 40th **Sensors Coverage Expo** in Santa Clara. Let's explore new sensor applications together!\
-_[05/2025]_ **Selected as a MobiSys 2025 Rising Star!** I'm honored to be named one of the Rising Stars at this year's MobiSys 2025 Conference. Grateful for the support of my advisor and the help from my labmates throughout the journey. See you at LA Disney World!\
-_[05/2025]_ LeakyFeeder is accpeted by **SenSys 2025**. Thanks to all the collaborators!\
-_[01/2025]_ Our group has an exciting opportunity to visit Senegal, Africa, for research exploration, focusing on developing low-power, low-cost devices to support local underserved communities.\
-_[11/2024]_ Asclepius won <span style="color: red; font-weight: bold;">Best Paper Award</span> at **MobiCom 2024**! Thanks to all the collaborators!\
-_[11/2024]_ Vision paper "Towards Next-Generation Human Computer Interface Based On Earables" now accepted by **IEEE Pervasive Computing**. Thanks to all the collaborators!\
-_[03/2024]_ EarVoice is accepted by **MobiSys 2024**. Thanks to all the collaborators!\
-_[01/2024]_ MAF is accepted by **CHI 2024**. Thanks to all the collaborators!\
-_[11/2023]_ Asclepius is accepted by **MobiCom 2024**. Thanks to all the collaborators!\
-_[10/2022]_ Two posters are accepted by **SenSys 2022**. Thanks to all the collaborators!
+  <h2 id="news">News</h2>
+  <ol class="news-list">
+    <li>
+      <time datetime="2026-09">09/2026</time>
+      <p>I am on the <strong>job market</strong> and looking for full-time positions.</p>
+    </li>
+    <li>
+      <time datetime="2026-08">08/2026</time>
+      <p><strong>Be My Ears (Pheme)</strong> is accepted by <strong>UIST 2026</strong>. Thanks to all the collaborators!</p>
+    </li>
+    <li>
+      <time datetime="2026-01">01/2026</time>
+      <p><strong>Ultrasonic In-Ear Detection for Earbuds</strong> is accepted by <strong>ICASSP 2026</strong>. This work was done during my internship at Bosch Research. Thanks to all the collaborators!</p>
+    </li>
+    <li>
+      <time datetime="2025-06">06/2025</time>
+      <p>Interned at <strong>Bosch</strong> in Sunnyvale, CA, as a Sensing Hardware Research Engineer Intern.</p>
+    </li>
+    <li>
+      <time datetime="2025-06">06/2025</time>
+      <p>Attended the 40th <strong>Sensors Converge Expo</strong> in Santa Clara.</p>
+    </li>
+    <li>
+      <time datetime="2025-05">05/2025</time>
+      <p>Selected as a <strong>MobiSys 2025 Rising Star</strong>.</p>
+    </li>
+    <li>
+      <time datetime="2025-05">05/2025</time>
+      <p><strong>LeakyFeeder</strong> is accepted by <strong>SenSys 2025</strong> (Best Paper Award Nominee). Thanks to all the collaborators!</p>
+    </li>
+    <li>
+      <time datetime="2025-01">01/2025</time>
+      <p>Our group had an opportunity to visit Senegal, focusing on low-power, low-cost devices for underserved communities.</p>
+    </li>
+    <li>
+      <time datetime="2024-11">11/2024</time>
+      <p><strong>Asclepius</strong> won the <strong>Best Paper Award</strong> at MobiCom 2024. Thanks to all the collaborators!</p>
+    </li>
+    <li>
+      <time datetime="2024-11">11/2024</time>
+      <p>Vision paper “Towards Next-Generation Human Computer Interface Based On Earables” accepted by <strong>IEEE Pervasive Computing</strong>.</p>
+    </li>
+    <li>
+      <time datetime="2024-03">03/2024</time>
+      <p><strong>EarVoice</strong> is accepted by <strong>MobiSys 2024</strong>.</p>
+    </li>
+    <li>
+      <time datetime="2024-01">01/2024</time>
+      <p><strong>MAF</strong> is accepted by <strong>CHI 2024</strong>.</p>
+    </li>
+    <li>
+      <time datetime="2023-11">11/2023</time>
+      <p><strong>Asclepius</strong> is accepted by <strong>MobiCom 2024</strong>.</p>
+    </li>
+    <li>
+      <time datetime="2022-10">10/2022</time>
+      <p>Two posters are accepted by <strong>SenSys 2022</strong>.</p>
+    </li>
+  </ol>
 
-Publications
-======
+  <h2 id="publications">Publications</h2>
+  <p class="pub-note">* co-first author</p>
 
-\* *co‑first author*
+  <article class="pub-card pub-card--featured">
+    <div class="pub-card__top">
+      <span class="pub-venue">UIST ’26</span>
+      <span class="pub-chip pub-chip--new">New</span>
+    </div>
+    <h3>Be My Ears: Enabling Semantic Alerting for Earphone Wearers with Pheme</h3>
+    <p class="pub-authors">Zhiwei Ren, <strong>Yongjie Yang</strong>, Longfei Shangguan</p>
+    <p class="pub-meta">ACM UIST 2026, Detroit, USA, November 2026</p>
+  </article>
 
-<p><strong>[SenSys'25]</strong> LeakyFeeder: In-Air Gesture Control Through Leaky Acoustic Waves</p>
-<p><strong>Yongjie Yang</strong>, Tao Chen, Zhenlin An, Shirui Cao, Xiaoran Fan, Longfei Shangguan</p>
-<p><em>SenSys 2025, Irvine, USA, May 2025</em></p>
-<p><span style="color: red; font-weight: bold;">Best Paper Award Nominees</span></p>
+  <article class="pub-card">
+    <div class="pub-card__top">
+      <span class="pub-venue">ICASSP ’26</span>
+    </div>
+    <h3>Ultrasonic In-Ear Detection for Earbuds</h3>
+    <p class="pub-authors"><strong>Yongjie Yang</strong>, Thomas Rocznik, Nima Aghli, Ken Wojciechowski, Christoph Lang, Longfei Shangguan</p>
+    <p class="pub-meta">IEEE ICASSP 2026, Barcelona, Spain, May 2026 · <a href="https://doi.org/10.1109/icassp55912.2026.11464707" target="_blank" rel="noopener">Paper</a></p>
+  </article>
 
-<p><strong>[MobiCom'24]</strong> Exploring the Feasibility of Remote Cardiac Auscultation Using Earphones</p>
-<p>Tao Chen, <strong>Yongjie Yang</strong>, Xiaoran Fan, Xiuzhen Guo, Jie Xiong, Longfei Shangguan</p>
-<p><em>MobiCom 2024, D.C., USA, Oct 2024</em></p>
-<p><span style="color: red; font-weight: bold;">Best Paper Award (1 out of all submissions)</span></p>
+  <article class="pub-card">
+    <div class="pub-card__top">
+      <span class="pub-venue">SenSys ’25</span>
+      <span class="pub-chip pub-chip--award">Best Paper Award Nominee</span>
+    </div>
+    <h3>LeakyFeeder: In-Air Gesture Control Through Leaky Acoustic Waves</h3>
+    <p class="pub-authors"><strong>Yongjie Yang</strong>, Tao Chen, Zhenlin An, Shirui Cao, Xiaoran Fan, Longfei Shangguan</p>
+    <p class="pub-meta">ACM SenSys 2025, Irvine, USA, May 2025</p>
+  </article>
 
-<p><strong>[MobiSys'24]</strong> Enabling Hands-Free Voice Assistant Activation on Earphones</p>
-<p>Tao Chen, <strong>Yongjie Yang</strong>, Chonghao Qiu, Xiaoran Fan, Xiuzhen Guo, Longfei Shangguan</p>
-<p><em>MobiSys 2024, Tokyo, Japan, June 2024</em></p>
+  <article class="pub-card">
+    <div class="pub-card__top">
+      <span class="pub-venue">MobiCom ’24</span>
+      <span class="pub-chip pub-chip--award">Best Paper Award</span>
+    </div>
+    <h3>Exploring the Feasibility of Remote Cardiac Auscultation Using Earphones</h3>
+    <p class="pub-authors">Tao Chen, <strong>Yongjie Yang</strong>, Xiaoran Fan, Xiuzhen Guo, Jie Xiong, Longfei Shangguan</p>
+    <p class="pub-meta">ACM MobiCom 2024, Washington, D.C., USA, October 2024</p>
+  </article>
 
-<p><strong>[IEEE Pervasive]</strong> Towards Next-Generation Human Computer Interface Based On Earables</p>
-<p><strong>Yongjie Yang</strong>, Tao Chen, Longfei Shangguan</p>
-<p><em>IEEE Pervasive Computing</em></p>
+  <article class="pub-card">
+    <div class="pub-card__top">
+      <span class="pub-venue">MobiSys ’24</span>
+    </div>
+    <h3>Enabling Hands-Free Voice Assistant Activation on Earphones</h3>
+    <p class="pub-authors">Tao Chen, <strong>Yongjie Yang</strong>, Chonghao Qiu, Xiaoran Fan, Xiuzhen Guo, Longfei Shangguan</p>
+    <p class="pub-meta">ACM MobiSys 2024, Tokyo, Japan, June 2024</p>
+  </article>
 
-<p><strong>[CHI'24]</strong> MAF: Exploring Mobile Acoustic Field for Hand-to-Face Gesture Interactions</p>
-<p><strong>Yongjie Yang</strong>, Tao Chen, Zipan Huang, Xiuzhen Guo, Longfei Shangguan</p>
-<p><em>CHI 2024, Hawaiʻi, USA, May 2024</em></p>
+  <article class="pub-card">
+    <div class="pub-card__top">
+      <span class="pub-venue">IEEE Pervasive</span>
+    </div>
+    <h3>Towards Next-Generation Human Computer Interface Based On Earables</h3>
+    <p class="pub-authors"><strong>Yongjie Yang</strong>, Tao Chen, Longfei Shangguan</p>
+    <p class="pub-meta">IEEE Pervasive Computing</p>
+  </article>
 
+  <article class="pub-card">
+    <div class="pub-card__top">
+      <span class="pub-venue">CHI ’24</span>
+    </div>
+    <h3>MAF: Exploring Mobile Acoustic Field for Hand-to-Face Gesture Interactions</h3>
+    <p class="pub-authors"><strong>Yongjie Yang</strong>, Tao Chen, Zipan Huang, Xiuzhen Guo, Longfei Shangguan</p>
+    <p class="pub-meta">ACM CHI 2024, Hawaiʻi, USA, May 2024</p>
+  </article>
 
-Awards
-======
-  <li><strong>CS50 Outstanding Research Fellowship</strong> – University of Pittsburgh, 2026, Pittsburgh, USA</li>
-  <li><strong>Rising Star Award</strong> – MobiSys, 2025, Anaheim, USA</li>
-  <li><strong>Student Fellowship</strong> – School of Computing and Information, 2025, Pittsburgh，USA</li>
-  <li><strong>Student Travel Grant</strong> – MobiSys, 2024, Japan</li>
-  
+  <h2 id="awards">Awards</h2>
+  <ul class="award-list">
+    <li>
+      <span class="award-name">CS50 Outstanding Research Fellowship</span>
+      <span class="award-meta">University of Pittsburgh, 2026</span>
+    </li>
+    <li>
+      <span class="award-name">Rising Star Award</span>
+      <span class="award-meta">ACM MobiSys, 2025</span>
+    </li>
+    <li>
+      <span class="award-name">Student Fellowship</span>
+      <span class="award-meta">School of Computing and Information, University of Pittsburgh, 2025</span>
+    </li>
+    <li>
+      <span class="award-name">Student Travel Grant</span>
+      <span class="award-meta">ACM MobiSys, 2024</span>
+    </li>
+  </ul>
 
+</div>

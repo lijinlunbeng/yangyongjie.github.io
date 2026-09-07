@@ -1,0 +1,9 @@
+---
+title: "LeakyFeeder: In-Air Gesture Control Through Leaky Acoustic Waves"
+authors: "<strong>Yongjie Yang</strong>, Tao Chen, Zhenlin An, Shirui Cao, Xiaoran Fan, Longfei Shangguan"
+conference: "ACM SenSys 2025, Irvine, USA, May 2025"
+venue_short: "SenSys ’25"
+category: conference
+date: 2025-05-01
+award: "Best Paper Award Nominee"
+---
