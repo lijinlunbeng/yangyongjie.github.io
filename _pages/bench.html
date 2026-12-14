@@ -1,0 +1,87 @@
+---
+permalink: /bench/
+title: "Lab Bench"
+excerpt: "Interactive tabletop of real hardware prototypes, paper figures, and fieldwork photographs by Yongjie Yang."
+layout: portfolio-home
+author_profile: false
+---
+
+<section class="bench-shell" data-bench>
+  <header class="bench-header">
+    <div>
+      <p class="ww-mono">Interactive Lab Bench · 9 Real Artifacts</p>
+      <h1>Hardware, figures &amp; field notes.</h1>
+    </div>
+    <p class="bench-header__hint">Drag any artifact across the mat, click to inspect details, or press <strong>Tidy</strong> to align into a grid.</p>
+  </header>
+
+  <div class="bench-stage" data-bench-stage aria-label="Interactive research workbench">
+    {% for item in site.data.bench_items %}
+      <article
+        class="bench-card"
+        data-bench-item
+        data-category="{{ item.category }}"
+        data-init-x="{{ item.x }}"
+        data-init-y="{{ item.y }}"
+        data-init-w="{{ item.w }}"
+        data-init-rot="{{ item.rot }}"
+        data-title="{{ item.name | escape }}"
+        data-code="{{ item.code | escape }}"
+        data-venue="{{ item.venue | escape }}"
+        data-note="{{ item.note | escape }}"
+        data-image="{{ item.image | relative_url }}"
+        data-alt="{{ item.alt | escape }}"
+        data-link="{{ item.link | relative_url }}"
+        data-link-label="{{ item.link_label | escape }}"
+        tabindex="0"
+        role="button"
+        aria-label="Inspect {{ item.name | escape }}">
+        <span class="bench-card__tape" aria-hidden="true"></span>
+        <div class="bench-card__media">
+          <img
+            src="{{ item.image | relative_url }}"
+            alt="{{ item.alt | escape }}"
+            width="{{ item.width }}"
+            height="{{ item.height }}"
+            draggable="false"
+            loading="eager"
+            decoding="async">
+        </div>
+        <div class="bench-card__meta">
+          <span class="ww-mono">{{ item.code }}</span>
+          <strong>{{ item.name }}</strong>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+
+  <div class="bench-dock" role="toolbar" aria-label="Workbench controls">
+    <div class="ww-filter ww-filter--bench" role="group" aria-label="Filter artifacts" data-pill-group>
+      <span class="ww-filter__indicator" data-pill-indicator aria-hidden="true"></span>
+      <button type="button" class="ww-filter__btn is-active" data-bench-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="ww-filter__btn" data-bench-filter="hardware" aria-pressed="false">Hardware</button>
+      <button type="button" class="ww-filter__btn" data-bench-filter="hci" aria-pressed="false">Systems &amp; HCI</button>
+      <button type="button" class="ww-filter__btn" data-bench-filter="field" aria-pressed="false">Field &amp; Awards</button>
+    </div>
+
+    <div class="bench-dock__actions">
+      <button type="button" class="bench-action" data-bench-tidy aria-pressed="false">Tidy</button>
+      <button type="button" class="bench-action" data-bench-scatter>Scatter</button>
+    </div>
+  </div>
+
+  <div class="bench-inspector" data-bench-inspector hidden role="dialog" aria-modal="true" aria-labelledby="inspector-title">
+    <div class="bench-inspector__sheet">
+      <button type="button" class="bench-inspector__close" data-inspector-close aria-label="Close inspector">Close ✕</button>
+      <figure class="bench-inspector__figure">
+        <img src="" alt="" data-inspector-img>
+      </figure>
+      <div class="bench-inspector__copy">
+        <p class="ww-mono" data-inspector-meta></p>
+        <h2 id="inspector-title" data-inspector-title></h2>
+        <p data-inspector-note></p>
+        <a class="ww-pill ww-pill--primary" href="#" data-inspector-link>Open project ↗</a>
+      </div>
+    </div>
+  </div>
+</section>

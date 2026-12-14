@@ -49,6 +49,11 @@ orgs:
           I co-developed a method that turns a listener’s request into prompts for source separation. It then checks the isolated sounds against the original request, including the words spoken in an announcement.
         evidence: |
           On **528 audio clips at +5 dB SNR**, detection accuracy rose from **72.7%** when the model heard the original mix to **82.2%** with Pheme.
+        image: /images/research/pheme-demo.webp
+        alt: Pheme demo frame showing the mobile monitoring setup and the understand, isolate, and verify pipeline.
+        caption: Pheme mobile setup and three-stage pipeline, from the UIST 2026 demo video.
+        width: 720
+        height: 405
         links:
           - label: Paper
             url: https://doi.org/10.1145/3830398.3830640
@@ -66,7 +71,6 @@ orgs:
           I co-developed a low-noise interface to preserve the weak signal. We then used a two-stage reconstruction method. One network restores the spectrogram, and the other refines the waveform.
         evidence: |
           We compared the reconstructed heart sounds with chest stethoscope recordings from **30 volunteers**.
-        principle: true
         image: /images/research/asclepius-pcb.webp
         alt: Asclepius circuit board connected to earphones, with the input and output labeled.
         caption: Asclepius’s low-noise interface with adjustable impedance. Photo from Fig. 8 of the MobiCom paper.
@@ -89,6 +93,11 @@ orgs:
           I proposed a temporal Transformer that maps echo sequences to 21 joint positions. A displacement loss captures finger motion, and inverse kinematics constrains the predicted poses.
         evidence: |
           Across **10 participants and six gestures**, **89% of joint estimates** fell within **3 cm** of the optical reference. The 89% figure is the share of keypoints inside that error bound. The optical device supplied reference joint positions for training and evaluation. Inference uses the microphone alone.
+        image: /images/research/leakyfeeder-fig1.jpg
+        alt: Figure 1 from the LeakyFeeder SenSys 2025 paper illustrating in-air gesture control and hand pose reconstruction.
+        caption: In-air gesture control and 3D hand reconstruction. Fig. 1 of the SenSys 2025 paper.
+        width: 1200
+        height: 608
         links:
           - label: Paper
             url: https://doi.org/10.1145/3715014.3722054

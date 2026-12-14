@@ -1,43 +1,122 @@
 - id: asclepius
+  year: "2024"
+  tags: "hardware"
+  category_label: "Hardware & Sensing · Wearable Health"
+  dots:
+    - "#152d40"
+    - "#0d7377"
+    - "#c89d66"
   name: Asclepius
-  discipline: Wearable health
-  venue: MobiCom ’24 · Best Paper Award
-  headline: Heart sounds through everyday headphones.
-  contribution: I co-developed the low-noise interface. Our two-stage model reconstructs heart sounds from the weak signals picked up by the headphones.
-  result: Compared with chest stethoscope recordings from 30 volunteers.
+  venue: "ACM MobiCom ’24 · Best Paper Award"
+  institution: "University of Pittsburgh · Hardware–Software Co-Design"
+  summary: "Turns everyday earphones into a remote stethoscope by sensing minute cardiac vibrations through the speaker diaphragm. I co-developed the low-noise analog interface PCB and paired it with a two-stage reconstruction network, validated against chest stethoscope recordings from 30 volunteers."
   image: /images/research/asclepius-demo-setup.webp
-  image_alt: Asclepius prototype with headphones on a test fixture, the interface board, and a paired phone.
+  image_alt: "Asclepius hardware prototype showing commodity headphones on an acoustic test fixture, the custom interface PCB, and a paired smartphone."
   width: 800
   height: 379
-  media_label: Prototype setup
-  media_source: https://www.linkedin.com/posts/yongjie-yang-60b427183_acm-mobicom-activity-7267335654009720835-wHBs
+  caption: "Full Asclepius experimental setup · Source: ACM MobiCom ’24 demo"
+  alt_image: /images/research/asclepius-pcb.webp
+  alt_image_alt: "Asclepius custom interface PCB connected to earphones, from Fig. 8 of the MobiCom paper."
+  alt_width: 864
+  alt_height: 316
+  alt_caption: "Custom low-noise interface PCB with adjustable impedance · Fig. 8, ACM MobiCom ’24"
+  primary_label: "Setup"
+  secondary_label: "Interface PCB"
+  project_anchor: /research/#asclepius
   links:
-    - label: Interface board in the paper
-      url: https://doi.org/10.1145/3636534.3649366
+    - label: "Paper"
+      url: "https://doi.org/10.1145/3636534.3649366"
+    - label: "Audio Demo"
+      url: "https://asclepius-system.github.io/"
+
 - id: pheme
+  year: "2026"
+  tags: "hci"
+  category_label: "Human–AI Interaction · Semantic Audio"
+  dots:
+    - "#1d5b4f"
+    - "#59a88f"
+    - "#d49b54"
   name: Pheme
-  discipline: Human–AI interaction
-  venue: UIST ’26
-  headline: Let people decide which sounds matter.
-  contribution: I co-developed a method that turns a request into prompts for sound separation, then verifies each isolated sound against the original request.
-  result: Accuracy rose from 72.7% to 82.2% on 528 clips at +5 dB SNR.
+  venue: "ACM UIST ’26"
+  institution: "University of Pittsburgh · Context-Aware Auditory Assistant"
+  summary: "Lets ANC earphone wearers specify in plain language which real-world sounds should break through isolation. I co-developed the three-stage pipeline—query understanding, text-conditioned audio separation, and verification—raising detection accuracy from 72.7% to 82.2% across 528 clips at +5 dB SNR."
   image: /images/research/pheme-demo.webp
-  image_alt: Pheme demo slide showing the mobile interface and the understand, isolate, and verify stages.
+  image_alt: "Pheme UIST 2026 demo screen showing the mobile monitoring setup interface alongside the Understand, Isolate, and Verify stages."
   width: 720
   height: 405
-  media_label: System overview · Demo excerpt
-  media_source: https://www.linkedin.com/posts/yongjie-yang-60b427183_pheme-uist2026-hci-activity-7514387832497463297-CVQk
+  caption: "Pheme mobile interface and three-stage pipeline · Excerpt from UIST ’26 demo video"
+  project_anchor: /research/#pheme
   links:
-    - label: Watch the demo
-      url: https://www.linkedin.com/posts/yongjie-yang-60b427183_pheme-uist2026-hci-activity-7514387832497463297-CVQk
+    - label: "Paper"
+      url: "https://doi.org/10.1145/3830398.3830640"
+    - label: "Watch Demo"
+      url: "https://www.linkedin.com/posts/yongjie-yang-60b427183_pheme-uist2026-hci-activity-7514387832497463297-CVQk"
+
 - id: leakyfeeder
+  year: "2025"
+  tags: "hardware hci"
+  category_label: "Acoustic Sensing · 3D Gesture Interface"
+  dots:
+    - "#152d40"
+    - "#3c7a89"
+    - "#79a7b8"
   name: LeakyFeeder
-  discipline: Gesture interfaces
-  venue: SenSys ’25 · Best Paper Nominee
-  headline: Turn echoes into 3D hand motion.
-  contribution: I proposed the temporal Transformer that estimates 21 hand joints from echoes captured by an earbud microphone.
-  result: Across 10 participants and six gestures, 89% of joint estimates were within 3 cm of the optical reference. The reference is not used at inference.
-  media_label: System schematic · Not a live model
+  venue: "ACM SenSys ’25 · Best Paper Nominee"
+  institution: "University of Pittsburgh · First Author"
+  summary: "Repurposes the speaker and single feed-forward microphone of ANC earbuds as an inaudible FMCW sonar to reconstruct 3D hand motion around the ear. I proposed the temporal Transformer predicting 21 hand joints; across 10 participants and six gestures, 89% of joint estimates fell within 3 cm of the optical reference."
+  image: /images/research/leakyfeeder-fig1.jpg
+  image_alt: "Figure 1 from the LeakyFeeder SenSys 2025 paper illustrating in-air gesture control and hand pose reconstruction near ANC earbuds."
+  width: 1200
+  height: 608
+  caption: "In-air gesture control and 3D hand reconstruction · Fig. 1, ACM SenSys ’25"
+  project_anchor: /research/#leakyfeeder
   links:
-    - label: Pitt research story
-      url: https://www.sci.pitt.edu/news/making-waves-sci-phd-student-empowers-tech-users-ai-gesture-control-system
+    - label: "Paper"
+      url: "https://doi.org/10.1145/3715014.3722054"
+    - label: "Pitt SCI Story"
+      url: "https://www.sci.pitt.edu/news/making-waves-sci-phd-student-empowers-tech-users-ai-gesture-control-system"
+
+- id: earvoice
+  year: "2024"
+  tags: "hardware"
+  category_label: "Embedded Hardware · Bone Conduction"
+  dots:
+    - "#203344"
+    - "#2b6f6a"
+    - "#8f6f44"
+  name: EarVoice
+  venue: "ACM MobiSys ’24"
+  institution: "University of Pittsburgh · Co-First Author"
+  summary: "Enables hands-free voice assistant activation on commodity earphones by separating the wearer’s body-conducted voice from nearby speakers before forwarding audio. Implemented on a custom four-layer PCB dongle and evaluated with 23 participants across 13 pairs of wearable audio devices."
+  image: /images/research/earvoice-pcb.webp
+  image_alt: "Assembled four-layer EarVoice PCB dongle showing the wireless module and dual audio jacks, from Fig. 13 of the MobiSys 2024 paper."
+  width: 559
+  height: 475
+  caption: "Four-layer EarVoice local-processing PCB dongle · Fig. 13, ACM MobiSys ’24"
+  project_anchor: /research/#earvoice
+  links:
+    - label: "Paper"
+      url: "https://doi.org/10.1145/3643832.3661890"
+
+- id: maf
+  year: "2024"
+  tags: "hci hardware"
+  category_label: "HCI & Gestural Input · Acoustic Field"
+  dots:
+    - "#1d3e52"
+    - "#23807c"
+    - "#e0a938"
+  name: MAF
+  venue: "ACM CHI ’24"
+  institution: "University of Pittsburgh · First Author"
+  summary: "Explores the Mobile Acoustic Field created around the head by bone-conduction earphones—combining surface acoustic waves and leaky air waves to recognize customizable on-face and over-the-face gestures, reaching 92% average accuracy across 22 participants and 10 gestures."
+  image: /images/research/maf-fig1.jpg
+  image_alt: "Diagram and spectrograms from the MAF CHI 2024 paper showing surface acoustic waves (SAW), leaky surface acoustic waves (LSAW), and touch vs. approach signatures."
+  width: 1200
+  height: 414
+  caption: "SAW/LSAW propagation and measured gesture spectrograms · ACM CHI ’24"
+  project_anchor: /publications/
+  links:
+    - label: "Paper"
+      url: "https://doi.org/10.1145/3613904.3642437"

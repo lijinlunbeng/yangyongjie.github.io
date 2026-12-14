@@ -1,0 +1,152 @@
+- id: bench-asclepius-setup
+  code: "HW-01"
+  name: "Asclepius Prototype"
+  category: "hardware"
+  venue: "ACM MobiCom ’24 · Best Paper"
+  image: /images/research/asclepius-demo-setup.webp
+  alt: "Asclepius full experimental setup with headphones on acoustic test fixture, interface board, and paired phone."
+  width: 800
+  height: 379
+  note: "Full hardware-software demonstration setup turning commodity headphones into a remote cardiac stethoscope."
+  link: /research/#asclepius
+  link_label: "View Asclepius"
+  x: 4
+  y: 7
+  w: 290
+  rot: -2.4
+
+- id: bench-asclepius-pcb
+  code: "HW-02"
+  name: "Asclepius Interface PCB"
+  category: "hardware"
+  venue: "Fig. 8 · ACM MobiCom ’24"
+  image: /images/research/asclepius-pcb.webp
+  alt: "Asclepius custom interface circuit board with labeled input, output, and control signal."
+  width: 864
+  height: 316
+  note: "Custom two-layer low-noise analog front end with adjustable impedance to preserve faint in-ear cardiac signals."
+  link: /research/#asclepius
+  link_label: "Read MobiCom paper"
+  x: 36
+  y: 5
+  w: 280
+  rot: 1.9
+
+- id: bench-earvoice-pcb
+  code: "HW-03"
+  name: "EarVoice 4-Layer PCB"
+  category: "hardware"
+  venue: "Fig. 13 · ACM MobiSys ’24"
+  image: /images/research/earvoice-pcb.webp
+  alt: "Four-layer EarVoice PCB dongle with wireless module and audio jacks."
+  width: 559
+  height: 475
+  note: "On-device four-layer PCB dongle that gates speech locally so only the wearer’s voice triggers the assistant."
+  link: /research/#earvoice
+  link_label: "View EarVoice"
+  x: 78
+  y: 8
+  w: 255
+  rot: -3.1
+
+- id: bench-icassp
+  code: "HW-04"
+  name: "Bosch × Pitt · ICASSP ’26"
+  category: "hardware"
+  venue: "IEEE ICASSP ’26 · Barcelona"
+  image: /images/field/icassp-poster.jpg
+  alt: "Yongjie Yang presenting the Ultrasonic In-Ear Detection poster at IEEE ICASSP 2026."
+  width: 1600
+  height: 1200
+  note: "Presenting ultrasonic Golay-sequence in-ear detection developed during my Bosch Research internship (96.5% on held-out ear molds)."
+  link: /research/#ultrasonic-in-ear
+  link_label: "View Bosch project"
+  x: 8
+  y: 44
+  w: 270
+  rot: 2.2
+
+- id: bench-pheme
+  code: "HCI-01"
+  name: "Pheme Pipeline & App"
+  category: "hci"
+  venue: "ACM UIST ’26"
+  image: /images/research/pheme-demo.webp
+  alt: "Pheme UIST 2026 demo slide showing mobile setup UI and understand, isolate, verify stages."
+  width: 720
+  height: 405
+  note: "Context-aware auditory assistant: resolves ambiguous user requests, isolates target sounds, and verifies matches (+9.5% accuracy at +5 dB SNR)."
+  link: /research/#pheme
+  link_label: "View Pheme"
+  x: 38
+  y: 38
+  w: 290
+  rot: -1.6
+
+- id: bench-leakyfeeder
+  code: "HCI-02"
+  name: "LeakyFeeder 3D Gestures"
+  category: "hci"
+  venue: "Fig. 1 · ACM SenSys ’25"
+  image: /images/research/leakyfeeder-fig1.jpg
+  alt: "LeakyFeeder Fig. 1 illustrating in-air gesture control around ANC earbuds."
+  width: 1200
+  height: 608
+  note: "Temporal Transformer mapping single-microphone FMCW echoes to 21 3D hand joints (89% PCK@3 cm across 10 users)."
+  link: /research/#leakyfeeder
+  link_label: "View LeakyFeeder"
+  x: 76
+  y: 44
+  w: 285
+  rot: 2.8
+
+- id: bench-maf
+  code: "HCI-03"
+  name: "MAF Acoustic Spectrograms"
+  category: "hci"
+  venue: "ACM CHI ’24"
+  image: /images/research/maf-fig1.jpg
+  alt: "MAF CHI 2024 figure showing SAW and LSAW propagation and gesture spectrograms."
+  width: 1200
+  height: 414
+  note: "Measured touch and approach spectrograms from bone-conduction surface and leaky acoustic waves (92% across 22 users)."
+  link: /publications/
+  link_label: "View Publications"
+  x: 35
+  y: 72
+  w: 295
+  rot: 1.3
+
+- id: bench-senegal
+  code: "FLD-01"
+  name: "Senegal Field Visit"
+  category: "field"
+  venue: "Saint-Louis · Jan 2025"
+  image: /images/field/senegal-field.jpg
+  alt: "Demonstrating low-cost earable health sensing systems near Saint-Louis, Senegal."
+  width: 1600
+  height: 1200
+  note: "Field testing low-cost earable health sensing with Prof. Dame Diongue’s group at Gaston Berger University and Case de Santé de Lampsar."
+  link: /fieldwork/
+  link_label: "View Fieldwork"
+  x: 5
+  y: 74
+  w: 265
+  rot: -2.0
+
+- id: bench-award
+  code: "AWD-01"
+  name: "MobiCom Best Paper"
+  category: "field"
+  venue: "ACM MobiCom ’24 · Washington, D.C."
+  image: /images/field/mobicom-award.jpg
+  alt: "ACM MobiCom 2024 Best Paper Award plaque for remote cardiac auscultation with earphones."
+  width: 1400
+  height: 788
+  note: "Best Paper Award at the 30th ACM MobiCom for Exploring the Feasibility of Remote Cardiac Auscultation Using Earphones."
+  link: /updates/
+  link_label: "View Awards & News"
+  x: 77
+  y: 78
+  w: 270
+  rot: -1.8

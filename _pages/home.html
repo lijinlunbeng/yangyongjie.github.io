@@ -9,87 +9,184 @@ redirect_from:
   - /about.html
 ---
 
-<header class="folio-hero" data-folio-hero>
-  <div class="folio-hero__intro">
-    <div class="folio-identity">
-      <img src="{{ '/images/yongjie_profile_photo.jpg' | relative_url }}" alt="" width="48" height="48">
-      <p><strong>Yongjie Yang <span lang="zh-Hans">杨永杰</span></strong><br>Computer Science Ph.D. candidate · University of Pittsburgh</p>
-    </div>
-    <h1 class="folio-hero__title">I co-design<br>hardware <em>&amp;</em> software.</h1>
-    <p class="folio-hero__lead">I build interactive systems from prototype to user study, with signal processing and machine learning in between.</p>
-    <div class="folio-hero__actions">
-      <a class="folio-button" href="#prototypes">Explore my research <span aria-hidden="true">↓</span></a>
-      <a class="folio-inline" href="{{ '/files/resume.pdf' | relative_url }}">Download CV <span aria-hidden="true">↗</span></a>
-    </div>
+<div class="ambient-stage" data-ambient-stage aria-hidden="true">
+  <div class="ambient-layer ambient-layer--silver" data-parallax="0.5">
+    <span class="ambient-fold ambient-fold--light"></span>
+    <span class="ambient-fold ambient-fold--shadow"></span>
+    <span class="ambient-fold ambient-fold--sheen"></span>
   </div>
-  {% include portfolio-signal.html %}
-  <div class="folio-hero__details">
-    <p>Advised by <a href="https://shanggdlk.github.io/">Prof. Longfei Shangguan</a> at <a href="https://www.cs.pitt.edu/">Pitt</a>; I work closely with <a href="https://tachen-cs.github.io/">Dr. Tao Chen</a>. I expect to graduate in May 2027 and am seeking full-time research scientist and research engineer roles.</p>
-    <ul aria-label="Contact and profiles">
-      <li><a href="{{ site.author.googlescholar | escape }}">Google Scholar</a></li>
-      <li><a href="mailto:yoy28@pitt.edu">Email</a></li>
-      <li><a href="https://www.linkedin.com/in/yongjie-yang-60b427183/">LinkedIn</a></li>
-      <li><a href="https://github.com/{{ site.author.github }}">GitHub</a></li>
-    </ul>
+  <div class="ambient-layer ambient-layer--orbs" data-parallax="1">
+    <span class="ambient-orb ambient-orb--warm"></span>
+    <span class="ambient-orb ambient-orb--sand"></span>
+    <span class="ambient-orb ambient-orb--teal"></span>
   </div>
-</header>
+  <div class="ambient-veil"></div>
+</div>
 
-<section class="folio-work" id="prototypes" data-project-showcase aria-labelledby="selected-work-title">
-  <div class="folio-section-heading">
-    <div>
-      <p class="folio-label">01 / Selected work</p>
-      <h2 id="selected-work-title">Research &amp; prototypes</h2>
+<section class="ww-hero" id="about" aria-labelledby="hero-name">
+  <div class="ww-hero__lead">
+    <div class="ww-hero__head">
+      <p class="ww-mono ww-hero__kicker">Hardware–Software Co-Design · Wearable Sensing &amp; HCI</p>
+      <h1 class="ww-hero__name" id="hero-name">Yongjie Yang <span lang="zh-Hans">杨永杰</span></h1>
+      <p class="ww-hero__statement">I co-design hardware and software for interactive sensing systems.</p>
     </div>
-    <a class="folio-inline" href="{{ '/research/' | relative_url }}">All projects <span aria-hidden="true">↗</span></a>
-  </div>
-  <div class="folio-selector" data-project-tablist aria-label="Selected research projects">
-    {% for project in site.data.home_projects %}
-      <a class="folio-selector__item" href="#preview-{{ project.id }}" id="select-{{ project.id }}" data-project-tab>
-        <span class="folio-selector__number" aria-hidden="true">0{{ forloop.index }}</span>
-        <span><strong>{{ project.name }}</strong><small>{{ project.discipline }}</small></span>
-        <span class="folio-selector__arrow" aria-hidden="true">↘</span>
-      </a>
-    {% endfor %}
+
+    <div class="ww-hero__copy">
+      <p>I am a Computer Science Ph.D. candidate at the <a href="https://www.cs.pitt.edu/">University of Pittsburgh</a>, advised by <a href="https://shanggdlk.github.io/">Prof. Longfei Shangguan</a> and working closely with <a href="https://tachen-cs.github.io/">Dr. Tao Chen</a>. My work spans custom analog &amp; PCB prototyping, signal processing, machine learning, and human-centered evaluation.</p>
+      <p>Previously, I was a Research Intern at <strong>Bosch Research</strong> in Sunnyvale, where I prototyped ultrasonic in-ear detection for earbuds. Across healthcare, spatial gestures, and context-aware audio, I focus on turning everyday wearables into reliable, human-ready interfaces.</p>
+      <p>I expect to graduate in <strong>May 2027</strong> and am seeking full-time <strong>Research Scientist</strong> and <strong>Research Engineer</strong> roles.</p>
+    </div>
+
+    <div class="ww-hero__actions">
+      <a class="ww-pill ww-pill--primary" href="{{ '/files/resume.pdf' | relative_url }}">Download CV <span aria-hidden="true">↗</span></a>
+      <a class="ww-pill ww-pill--glass" href="{{ '/bench/' | relative_url }}">Interactive Lab Bench <span aria-hidden="true">→</span></a>
+      <ul class="ww-hero__links" aria-label="Academic and contact profiles">
+        <li><a href="{{ site.author.googlescholar | escape }}">Google Scholar</a></li>
+        <li><a href="https://www.linkedin.com/in/yongjie-yang-60b427183/">LinkedIn</a></li>
+        <li><a href="https://github.com/{{ site.author.github }}">GitHub</a></li>
+        <li><a href="mailto:yoy28@pitt.edu">Email</a></li>
+      </ul>
+    </div>
   </div>
 
-  {% for project in site.data.home_projects %}
-    <article class="folio-case folio-case--{{ project.id }}" id="preview-{{ project.id }}" data-project-panel aria-labelledby="headline-{{ project.id }}">
-      <figure class="folio-case__media">
-        {% if project.image %}
-          <button class="figure-zoom folio-case__zoom" type="button" data-full="{{ project.image | relative_url }}" aria-label="Enlarge the {{ project.name | escape }} image">
-            <img src="{{ project.image | relative_url }}" alt="{{ project.image_alt | escape }}" width="{{ project.width }}" height="{{ project.height }}" loading="lazy" decoding="async">
-            <span aria-hidden="true">+</span>
-          </button>
-        {% else %}
-          {% include portfolio-gesture-map.html %}
-        {% endif %}
-        <figcaption><span>{{ project.media_label }}</span>{% if project.media_source %}<a href="{{ project.media_source }}">Source ↗</a>{% endif %}</figcaption>
-      </figure>
-      <div class="folio-case__copy">
-        <p class="folio-label">{{ project.venue }}</p>
-        <h3 id="headline-{{ project.id }}">{{ project.headline }}</h3>
-        <p>{{ project.contribution }}</p>
-        <p class="folio-case__result">{{ project.result }}</p>
-        <div class="folio-case__links">
-          <a class="folio-inline" href="{{ '/research/' | relative_url }}#{{ project.id }}">View project <span aria-hidden="true">↗</span></a>
-          {% for link in project.links %}<a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}
-        </div>
-      </div>
-    </article>
-  {% endfor %}
-
-  <a class="folio-bosch" href="{{ '/research/' | relative_url }}#ultrasonic-in-ear">
-    <span class="folio-label">Also at Bosch Research</span>
-    <strong>Ultrasonic in-ear detection</strong>
-    <span aria-hidden="true">↗</span>
-  </a>
+  <figure class="ww-hero__portrait">
+    <button class="figure-zoom ww-frame ww-frame--hero" type="button" data-full="{{ '/images/field/icassp-poster.jpg' | relative_url }}" aria-label="Enlarge photograph of Yongjie Yang presenting at IEEE ICASSP 2026">
+      <img src="{{ '/images/field/icassp-poster.jpg' | relative_url }}" alt="Yongjie Yang presenting the Ultrasonic In-Ear Detection poster at IEEE ICASSP 2026" width="1600" height="1200" fetchpriority="high">
+    </button>
+    <figcaption class="ww-caption">
+      <span>IEEE ICASSP 2026 · Presenting Ultrasonic In-Ear Detection</span>
+      <a href="{{ '/research/' | relative_url }}#ultrasonic-in-ear">Bosch Research × Pitt ↗</a>
+    </figcaption>
+  </figure>
 </section>
 
-<nav class="folio-directory" aria-label="More from the portfolio">
-  <p class="folio-label">02 / More to explore</p>
-  <div class="folio-directory__links">
-    <a id="publications" href="{{ '/publications/' | relative_url }}"><strong>Publications</strong><span>Papers and demos</span><i aria-hidden="true">↗</i></a>
-    <a id="senegal" href="{{ '/fieldwork/' | relative_url }}"><strong>Fieldwork</strong><span>Low-cost wearable sensing in Senegal</span><i aria-hidden="true">↗</i></a>
-    <a id="awards" href="{{ '/updates/' | relative_url }}"><strong>Awards &amp; News</strong><span id="news">Recognition and recent updates</span><i aria-hidden="true">↗</i></a>
+<section class="ww-work" id="prototypes" data-work-section aria-labelledby="work-heading">
+  <div class="ww-section-head">
+    <h2 class="ww-section-title" id="work-heading">Work</h2>
+    <div class="ww-filter" role="group" aria-label="Filter selected research" data-pill-group>
+      <span class="ww-filter__indicator" data-pill-indicator aria-hidden="true"></span>
+      <button type="button" class="ww-filter__btn is-active" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="ww-filter__btn" data-filter="hardware" aria-pressed="false">Hardware &amp; Sensing</button>
+      <button type="button" class="ww-filter__btn" data-filter="hci" aria-pressed="false">Human–AI &amp; HCI</button>
+    </div>
   </div>
-</nav>
+
+  <div class="ww-project-list">
+    {% for project in site.data.home_projects %}
+      <article class="ww-project-row" data-project-row data-tags="{{ project.tags }}" data-reveal>
+        <div class="ww-project-row__info">
+          <div class="ww-project-row__eyebrow">
+            <span class="ww-mono">{{ project.year }} / {{ project.category_label }}</span>
+            <span class="ww-project-row__eyebrow-end">
+              <span class="ww-dots" aria-hidden="true">
+                {% for dot in project.dots %}
+                  <span class="ww-dot" style="background:{{ dot }}"></span>
+                {% endfor %}
+              </span>
+              <span class="ww-project-row__arrow" aria-hidden="true">→</span>
+            </span>
+          </div>
+
+          <h3><a href="{{ project.project_anchor | relative_url }}">{{ project.name }}</a></h3>
+          <p class="ww-project-row__venue">{{ project.venue }} · {{ project.institution }}</p>
+          <p class="ww-project-row__summary">{{ project.summary }}</p>
+
+          <div class="ww-project-row__links">
+            <a class="ww-link-strong" href="{{ project.project_anchor | relative_url }}">Project &amp; Evaluation <span aria-hidden="true">↗</span></a>
+            {% for link in project.links %}
+              <a href="{{ link.url }}">{{ link.label }}</a>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="ww-project-row__media" {% if project.alt_image %}data-media-switcher{% endif %}>
+          <figure class="ww-work-figure">
+            <button
+              class="figure-zoom ww-frame ww-frame--work"
+              type="button"
+              data-full="{{ project.image | relative_url }}"
+              data-media-trigger
+              aria-label="Enlarge {{ project.name | escape }} figure">
+              <img
+                src="{{ project.image | relative_url }}"
+                alt="{{ project.image_alt | escape }}"
+                width="{{ project.width }}"
+                height="{{ project.height }}"
+                loading="lazy"
+                decoding="async"
+                data-media-img>
+            </button>
+            <figcaption class="ww-caption ww-caption--work">
+              <span data-media-caption>{{ project.caption }}</span>
+              {% if project.alt_image %}
+                <span class="ww-media-toggle" role="group" aria-label="Switch {{ project.name }} photograph">
+                  <button
+                    type="button"
+                    class="is-active"
+                    aria-pressed="true"
+                    data-switch-src="{{ project.image | relative_url }}"
+                    data-switch-alt="{{ project.image_alt | escape }}"
+                    data-switch-caption="{{ project.caption | escape }}">{{ project.primary_label }}</button>
+                  <button
+                    type="button"
+                    aria-pressed="false"
+                    data-switch-src="{{ project.alt_image | relative_url }}"
+                    data-switch-alt="{{ project.alt_image_alt | escape }}"
+                    data-switch-caption="{{ project.alt_caption | escape }}">{{ project.secondary_label }}</button>
+                </span>
+              {% endif %}
+            </figcaption>
+          </figure>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="ww-explore" aria-labelledby="explore-heading" data-reveal>
+  <div class="ww-section-head">
+    <h2 class="ww-section-title" id="explore-heading">Beyond the Paper</h2>
+    <a class="ww-mono ww-section-more" href="{{ '/research/' | relative_url }}">Full Research Archive ↗</a>
+  </div>
+
+  <div class="ww-explore__grid">
+    <a class="ww-explore-card" id="senegal" href="{{ '/fieldwork/' | relative_url }}">
+      <div class="ww-explore-card__media">
+        <img src="{{ '/images/field/senegal-field.jpg' | relative_url }}" alt="Demonstrating low-cost earable health sensing systems near Saint-Louis, Senegal" width="1600" height="1200" loading="lazy" decoding="async">
+      </div>
+      <div class="ww-explore-card__body">
+        <span class="ww-mono">Fieldwork · Jan 2025</span>
+        <strong>Senegal Research Visit</strong>
+        <p>Demonstrating low-cost earable health sensing with Gaston Berger University &amp; Case de Santé de Lampsar.</p>
+      </div>
+    </a>
+
+    <a class="ww-explore-card" id="awards" href="{{ '/updates/' | relative_url }}">
+      <div class="ww-explore-card__media">
+        <img src="{{ '/images/field/mobicom-award.jpg' | relative_url }}" alt="ACM MobiCom 2024 Best Paper Award plaque" width="1400" height="788" loading="lazy" decoding="async">
+      </div>
+      <div class="ww-explore-card__body">
+        <span class="ww-mono" id="news">Recognition &amp; Updates</span>
+        <strong>Awards &amp; News</strong>
+        <p>ACM MobiCom ’24 Best Paper Award, SenSys ’25 Best Paper Nominee, Pitt SCI news, and talks.</p>
+      </div>
+    </a>
+
+    <a class="ww-explore-card" id="publications" href="{{ '/bench/' | relative_url }}">
+      <div class="ww-explore-card__media">
+        <img src="{{ '/images/research/asclepius-pcb.webp' | relative_url }}" alt="Asclepius custom interface PCB connected to earphones" width="864" height="316" loading="lazy" decoding="async">
+      </div>
+      <div class="ww-explore-card__body">
+        <span class="ww-mono">Interactive · 9 Real Artifacts</span>
+        <strong>Lab Bench</strong>
+        <p>Drag, inspect, filter, and tidy real PCBs, experimental setups, paper figures, and field photos.</p>
+      </div>
+    </a>
+  </div>
+
+  <nav class="ww-subnav" aria-label="Additional portfolio sections">
+    <a href="{{ '/publications/' | relative_url }}"><span>Publications</span><small>Complete list of papers &amp; demos</small><i aria-hidden="true">↗</i></a>
+    <a href="{{ '/research/' | relative_url }}"><span>All Research</span><small>Deep dives into Bosch &amp; Pitt projects</small><i aria-hidden="true">↗</i></a>
+    <a href="{{ '/cv/' | relative_url }}"><span>Curriculum Vitae</span><small>Education, internships &amp; service</small><i aria-hidden="true">↗</i></a>
+  </nav>
+</section>

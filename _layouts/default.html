@@ -11,7 +11,7 @@ layout: compress
     {% include head/custom.html %}
   </head>
 
-  <body{% if page.url == '/' %} class="is-home"{% endif %}>
+  <body{% if page.url == '/' %} class="is-home"{% elsif page.url == '/bench/' %} class="is-bench"{% endif %}>
 
     {% include browser-upgrade.html %}
     {% include masthead.html %}
