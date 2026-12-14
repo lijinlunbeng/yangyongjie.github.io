@@ -1,6 +1,6 @@
 ---
 permalink: /
-excerpt: "Ph.D. candidate in Computer Science at the University of Pittsburgh, working on wearable AI sensing."
+excerpt: "Yongjie Yang co-designs hardware and software for sensing and interactive systems."
 layout: portfolio-home
 author_profile: false
 sitemap: false
@@ -9,9 +9,8 @@ redirect_from:
   - /about.html
 ---
 
-{% assign earvoice = site.data.research.hardware | first %}
-{% assign pitt = site.data.research.orgs | last %}
-{% assign asclepius = pitt.projects | where: "id", "asclepius" | first %}
+{% assign mobicom_post = 'https://www.linkedin.com/posts/yongjie-yang-60b427183_acm-mobicom-activity-7267335654009720835-wHBs' %}
+{% assign pheme_post = 'https://www.linkedin.com/posts/yongjie-yang-60b427183_pheme-uist2026-hci-activity-7514387832497463297-CVQk' %}
 
 <header class="workbench">
   <div class="workbench__intro">
@@ -19,8 +18,8 @@ redirect_from:
       <img src="{{ '/images/yongjie_profile_photo.jpg' | relative_url }}" alt="" width="56" height="56">
       <p><strong>Yongjie Yang <span lang="zh-Hans">杨永杰</span></strong><br>Computer Science Ph.D. candidate · University of Pittsburgh</p>
     </div>
-    <h1 class="workbench__title">I build wearables<br class="workbench__break"> that listen.</h1>
-    <p class="workbench__lead">I combine acoustic hardware and machine learning to recover heart sounds, track hand motion in 3D, and help people notice the sounds they care about.</p>
+    <h1 class="workbench__title">I co-design hardware and software.</h1>
+    <p class="workbench__lead">I build sensing and interactive systems by prototyping hardware, developing signal processing and machine learning, and testing how people use them.</p>
     <p class="workbench__bio">At <a href="https://www.cs.pitt.edu/">Pitt</a>, I’m advised by <a href="https://shanggdlk.github.io/">Prof. Longfei Shangguan</a> and work closely with <a href="https://tachen-cs.github.io/">Dr. Tao Chen</a>. I expect to graduate in May 2027 and am seeking full-time research scientist and research engineer roles.</p>
     <ul class="workbench__links" aria-label="CV and contact links">
       <li><a class="workbench__cv" href="{{ '/files/resume.pdf' | relative_url }}">Download CV</a></li>
@@ -31,14 +30,14 @@ redirect_from:
     </ul>
   </div>
 
-  <figure class="workbench__hardware">
-    <div class="workbench__label"><span>Hardware prototype</span><span>MobiSys ’24</span></div>
-    <button class="figure-zoom workbench__photo" type="button" data-full="{{ earvoice.image | relative_url }}" aria-label="Enlarge the EarVoice circuit board photograph">
-      <img src="{{ earvoice.image | relative_url }}" alt="{{ earvoice.alt | escape }}" width="{{ earvoice.width }}" height="{{ earvoice.height }}" fetchpriority="high">
+  <figure class="workbench__feature">
+    <div class="workbench__label"><span>Live research demo</span><span>MobiCom ’24</span></div>
+    <button class="figure-zoom workbench__photo" type="button" data-full="{{ '/images/research/mobicom-live-demo.webp' | relative_url }}" aria-label="Enlarge the MobiCom live demo photo">
+      <img src="{{ '/images/research/mobicom-live-demo.webp' | relative_url }}" alt="Yongjie Yang showing a pair of headphones on stage while presenting Asclepius" width="738" height="477" fetchpriority="high">
     </button>
     <figcaption class="workbench__caption">
-      <a href="{{ '/research/' | relative_url }}#earvoice"><strong>EarVoice</strong> <span aria-hidden="true">→</span></a>
-      <span>A four-layer board detects the wearer’s speech before forwarding audio. Photo: EarVoice paper, Fig. 13.</span>
+      <span>Demonstrating <a href="{{ '/research/' | relative_url }}#asclepius">Asclepius</a> at ACM MobiCom 2024.</span>
+      <a class="workbench__source" href="{{ mobicom_post }}">Photo on LinkedIn</a>
     </figcaption>
   </figure>
 </header>
@@ -48,24 +47,28 @@ redirect_from:
     <h2 id="selected-work-title">Research &amp; Prototypes</h2>
     <a href="{{ '/research/' | relative_url }}">All projects <span aria-hidden="true">→</span></a>
   </div>
+  {% include gesture-demo.html %}
   <div class="work-selection__grid">
     <article class="work-preview">
-      <a class="work-preview__image work-preview__image--board" href="{{ '/research/' | relative_url }}#asclepius" aria-label="Read the Asclepius case study">
-        <img src="{{ asclepius.image | relative_url }}" alt="{{ asclepius.alt | escape }}" width="{{ asclepius.width }}" height="{{ asclepius.height }}" loading="lazy">
-      </a>
+      <button class="figure-zoom work-preview__image work-preview__image--setup" type="button" data-full="{{ '/images/research/asclepius-demo-setup.webp' | relative_url }}" aria-label="Enlarge the Asclepius prototype setup">
+        <img src="{{ '/images/research/asclepius-demo-setup.webp' | relative_url }}" alt="Asclepius prototype showing headphones on an acoustic test fixture, the interface board, and a paired phone" width="800" height="379" loading="lazy">
+      </button>
       <p class="work-preview__meta">Pitt · MobiCom ’24 · Best Paper</p>
       <h3><a href="{{ '/research/' | relative_url }}#asclepius">Asclepius</a></h3>
-      <p>I co-developed a low-noise interface to recover heart sounds through earphones. We compared the reconstructions against chest stethoscope recordings from <strong>30 volunteers</strong>.</p>
+      <p>I co-developed the low-noise interface. Our two-stage model reconstructs heart sounds, which we compared with stethoscope recordings from <strong>30 volunteers</strong>.</p>
+      <a class="work-preview__credit" href="{{ mobicom_post }}">Prototype photo source</a>
     </article>
     <article class="work-preview">
-      <a class="work-preview__image work-preview__image--poster" href="{{ '/research/' | relative_url }}#ultrasonic-in-ear" aria-label="Read the ultrasonic in-ear detection case study">
-        <img src="{{ '/images/research/icassp-poster-preview.webp' | relative_url }}" alt="Yongjie Yang with the ICASSP poster showing the ultrasonic earbud prototype" width="960" height="720" loading="lazy">
+      <a class="work-preview__image work-preview__image--video" href="{{ pheme_post }}" aria-label="Watch the Pheme demo on LinkedIn">
+        <img src="{{ '/images/research/pheme-demo.webp' | relative_url }}" alt="" width="720" height="405" loading="lazy">
+        <span aria-hidden="true">▶ Watch demo</span>
       </a>
-      <p class="work-preview__meta">Bosch Research · ICASSP ’26 · First author</p>
-      <h3><a href="{{ '/research/' | relative_url }}#ultrasonic-in-ear">Ultrasonic in-ear detection</a></h3>
-      <p>I proposed a way to probe ear-canal resonances. On two held-out ear molds, adding phase to magnitude features raised accuracy from <strong>86.0% to 96.5%</strong>.</p>
+      <p class="work-preview__meta">Pitt · UIST ’26</p>
+      <h3><a href="{{ '/research/' | relative_url }}#pheme">Pheme</a></h3>
+      <p>I co-developed a method to separate sounds based on a user’s request and then check which match. At +5 dB SNR, accuracy rose from <strong>72.7% to 82.2%</strong> on 528 clips.</p>
     </article>
   </div>
+  <p class="work-selection__more">At Bosch Research, I also prototyped <a href="{{ '/research/' | relative_url }}#ultrasonic-in-ear">ultrasonic in-ear detection</a>.</p>
 </section>
 
 <nav class="work-index" aria-label="More from the portfolio">

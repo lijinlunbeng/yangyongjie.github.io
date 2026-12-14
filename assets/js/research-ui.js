@@ -1,6 +1,25 @@
 (function () {
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  document.querySelectorAll("[data-gesture-demo]").forEach(function (demo) {
+    var dial = demo.querySelector("[data-gesture-range]");
+    var needle = demo.querySelector("[data-gesture-needle]");
+    var readout = demo.querySelector("[data-gesture-value]");
+    if (!dial || !needle || !readout) return;
+
+    function updateGesture() {
+      var value = dial.valueAsNumber;
+      var angle = -135 + 270 * value / 100;
+      needle.setAttribute("transform", "rotate(" + angle + " 48 48)");
+      readout.textContent = value + "%";
+      dial.setAttribute("aria-valuetext", value + " percent");
+    }
+
+    dial.addEventListener("input", updateGesture);
+    updateGesture();
+    demo.hidden = false;
+  });
+
   document.querySelectorAll("[data-principle]").forEach(function (root) {
     var button = root.querySelector(".principle__pause");
     if (!button) return;

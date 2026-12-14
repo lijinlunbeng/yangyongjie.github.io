@@ -40,6 +40,7 @@ orgs:
         note: |
           The approaching car is one example of a temporal test. The language model runs once to configure that request. Later checks stay on the acoustic signal. The rates above summarize all 50 non-speech requests. They are not a ranging or approach-direction result for cars alone.
       - name: Pheme
+        id: pheme
         venue: UIST 2026
         question: When someone says “listen for my order,” which announcement should trigger an alert?
         insight: |
@@ -51,6 +52,8 @@ orgs:
         links:
           - label: Paper
             url: https://doi.org/10.1145/3830398.3830640
+          - label: Demo video
+            url: https://www.linkedin.com/posts/yongjie-yang-60b427183_pheme-uist2026-hci-activity-7514387832497463297-CVQk
       - name: Asclepius
         id: asclepius
         venue: MobiCom 2024
@@ -75,6 +78,7 @@ orgs:
           - label: Hear samples and see the demo
             url: https://asclepius-system.github.io/
       - name: LeakyFeeder
+        id: leakyfeeder
         venue: SenSys 2025
         marks:
           - Best Paper Nominee
