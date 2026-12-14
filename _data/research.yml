@@ -13,6 +13,11 @@ orgs:
           I proposed probing the acoustic channel with complementary Golay sequences to resolve those resonances in a short measurement. I paired the probe with a two-stream CNN that learns from the magnitude and phase of the response.
         evidence: |
           On two held-out ear molds, accuracy rose from **86.0% with magnitude alone to 96.5% with both features**. Those percentages come from this separate ear-mold test. They compare a magnitude-only model with one that also uses phase. They are not a result of the 400-measurement loudness analysis, a proximity sensor, or a loudness threshold.
+        image: /images/field/icassp-poster.jpg
+        alt: Yongjie Yang standing beside the ICASSP poster for the ultrasonic in-ear earbud prototype.
+        caption: ICASSP. The poster presents the ultrasonic in-ear earbud prototype.
+        width: 1600
+        height: 1200
         links:
           - label: Paper
             url: https://doi.org/10.1109/ICASSP55912.2026.11464707

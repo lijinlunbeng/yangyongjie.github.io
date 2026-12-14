@@ -20,7 +20,7 @@ redirect_from:
   <p>
     I study how wearables interpret sound. I combine acoustic modeling and machine learning to recover heart sounds, track 3D hand motion and recognize events described in everyday language.
   </p>
-  <p class="home-focus">Wearable AI Sensing for health sensing, human–computer interaction, and personalized assistance.</p>
+  <p class="home-focus">Wearable sensing for health, interaction, and personalized assistance.</p>
 
   <aside class="job-banner">
     <span class="job-banner__label">On the job market</span>
@@ -37,66 +37,6 @@ redirect_from:
   </nav>
 
   {% include research-section.html %}
-
-  <h2 id="news">News</h2>
-  <ol class="news-list">
-    <li>
-      <time datetime="2026-09">09/2026</time>
-      <p>I am on the <strong>job market</strong> and looking for full-time positions.</p>
-    </li>
-    <li>
-      <time datetime="2026-08">08/2026</time>
-      <p><strong>Be My Ears (Pheme)</strong> is accepted by <strong>UIST 2026</strong>. Thanks to all the collaborators!</p>
-    </li>
-    <li>
-      <time datetime="2026-01">01/2026</time>
-      <p><strong>Ultrasonic In-Ear Detection for Earbuds</strong> is accepted by <strong>ICASSP 2026</strong>. This work was done during my internship at Bosch Research. Thanks to all the collaborators!</p>
-    </li>
-    <li>
-      <time datetime="2025-06">06/2025</time>
-      <p>Interned at <strong>Bosch</strong> in Sunnyvale, CA, as a Sensing Hardware Research Engineer Intern.</p>
-    </li>
-    <li>
-      <time datetime="2025-06">06/2025</time>
-      <p>Attended the 40th <strong>Sensors Converge Expo</strong> in Santa Clara.</p>
-    </li>
-    <li>
-      <time datetime="2025-05">05/2025</time>
-      <p>Selected as a <strong>MobiSys 2025 Rising Star</strong>.</p>
-    </li>
-    <li>
-      <time datetime="2025-05">05/2025</time>
-      <p><strong>LeakyFeeder</strong> is accepted by <strong>SenSys 2025</strong> (Best Paper Award Nominee). Thanks to all the collaborators!</p>
-    </li>
-    <li>
-      <time datetime="2025-01">01/2025</time>
-      <p>Our group had an opportunity to visit Senegal, focusing on low-power, low-cost devices for underserved communities.</p>
-    </li>
-    <li>
-      <time datetime="2024-11">11/2024</time>
-      <p><strong>Asclepius</strong> won the <strong>Best Paper Award</strong> at MobiCom 2024. Thanks to all the collaborators!</p>
-    </li>
-    <li>
-      <time datetime="2024-11">11/2024</time>
-      <p>Vision paper “Towards Next-Generation Human Computer Interface Based On Earables” accepted by <strong>IEEE Pervasive Computing</strong>.</p>
-    </li>
-    <li>
-      <time datetime="2024-03">03/2024</time>
-      <p><strong>EarVoice</strong> is accepted by <strong>MobiSys 2024</strong>.</p>
-    </li>
-    <li>
-      <time datetime="2024-01">01/2024</time>
-      <p><strong>MAF</strong> is accepted by <strong>CHI 2024</strong>.</p>
-    </li>
-    <li>
-      <time datetime="2023-11">11/2023</time>
-      <p><strong>Asclepius</strong> is accepted by <strong>MobiCom 2024</strong>.</p>
-    </li>
-    <li>
-      <time datetime="2022-10">10/2022</time>
-      <p>Two posters are accepted by <strong>SenSys 2022</strong>.</p>
-    </li>
-  </ol>
 
   <h2 id="publications">Publications</h2>
   <p class="pub-note">* co-first author</p>
@@ -121,13 +61,18 @@ redirect_from:
     <p class="pub-meta">ACM UIST 2026, Detroit, USA, November 2026 · <a href="https://doi.org/10.1145/3830398.3830640" target="_blank" rel="noopener noreferrer">Paper</a></p>
   </article>
 
-  <article class="pub-card">
+  <article class="pub-card pub-card--media">
+    <button type="button" class="figure-zoom pub-thumb" data-full="{{ '/images/field/icassp-poster.jpg' | relative_url }}" aria-label="Enlarge the ICASSP poster photograph">
+      <img src="{{ '/images/field/icassp-poster.jpg' | relative_url }}" alt="ICASSP poster for the ultrasonic in-ear earbud prototype" width="1600" height="1200" loading="lazy">
+    </button>
+    <div>
     <div class="pub-card__top">
       <span class="pub-venue">ICASSP ’26</span>
     </div>
     <h3>Ultrasonic In-Ear Detection for Earbuds</h3>
     <p class="pub-authors"><strong>Yongjie Yang</strong>, Thomas Rocznik, Nima Aghli, Ken Wojciechowski, Christoph Lang, Longfei Shangguan</p>
     <p class="pub-meta">IEEE ICASSP 2026, Barcelona, Spain, May 2026 · <a href="https://doi.org/10.1109/ICASSP55912.2026.11464707" target="_blank" rel="noopener noreferrer">Paper</a></p>
+    </div>
   </article>
 
   <article class="pub-card">
@@ -140,7 +85,11 @@ redirect_from:
     <p class="pub-meta">ACM SenSys 2025, Irvine, USA, May 2025 · <a href="https://doi.org/10.1145/3715014.3722054" target="_blank" rel="noopener noreferrer">Paper</a></p>
   </article>
 
-  <article class="pub-card">
+  <article class="pub-card pub-card--media">
+    <button type="button" class="figure-zoom pub-thumb" data-full="{{ '/images/field/mobicom-award.jpg' | relative_url }}" aria-label="Enlarge the MobiCom Best Paper Award photograph">
+      <img src="{{ '/images/field/mobicom-award.jpg' | relative_url }}" alt="ACM MobiCom 2024 Best Paper Award plaque for Asclepius" width="1400" height="788" loading="lazy">
+    </button>
+    <div>
     <div class="pub-card__top">
       <span class="pub-venue">MobiCom ’24</span>
       <span class="pub-chip pub-chip--award">Best Paper Award</span>
@@ -148,6 +97,7 @@ redirect_from:
     <h3>Exploring the Feasibility of Remote Cardiac Auscultation Using Earphones</h3>
     <p class="pub-authors">Tao Chen, <strong>Yongjie Yang</strong>, Xiaoran Fan, Xiuzhen Guo, Jie Xiong, Longfei Shangguan</p>
     <p class="pub-meta">ACM MobiCom 2024, Washington, D.C., USA, October 2024 · <a href="https://doi.org/10.1145/3636534.3649366" target="_blank" rel="noopener noreferrer">Paper</a> · <a href="https://asclepius-system.github.io/" target="_blank" rel="noopener noreferrer">Hear samples and see the demo</a></p>
+    </div>
   </article>
 
   <article class="pub-card">
@@ -177,8 +127,20 @@ redirect_from:
     <p class="pub-meta">ACM CHI 2024, Hawaiʻi, USA, May 2024 · <a href="https://doi.org/10.1145/3613904.3642437" target="_blank" rel="noopener noreferrer">Paper</a></p>
   </article>
 
+  <div class="award-layout">
+  <figure>
+    <button type="button" class="figure-zoom" data-full="{{ '/images/field/mobicom-award.jpg' | relative_url }}" aria-label="Enlarge the MobiCom Best Paper Award photograph">
+      <img src="{{ '/images/field/mobicom-award.jpg' | relative_url }}" alt="ACM MobiCom 2024 Best Paper Award plaque for remote cardiac auscultation with earphones" width="1400" height="788" loading="lazy">
+    </button>
+    <figcaption>Best Paper Award, ACM MobiCom 2024.</figcaption>
+  </figure>
+  <div>
   <h2 id="awards">Awards</h2>
   <ul class="award-list">
+    <li>
+      <span class="award-name">Best Paper Award</span>
+      <span class="award-meta">ACM MobiCom, 2024 · Asclepius</span>
+    </li>
     <li>
       <span class="award-name">CS50 Outstanding Research Fellowship</span>
       <span class="award-meta">University of Pittsburgh, 2026</span>
@@ -196,5 +158,72 @@ redirect_from:
       <span class="award-meta">ACM MobiSys, 2024</span>
     </li>
   </ul>
+  </div>
+  </div>
+
+  <h2 id="news">News</h2>
+  <ol class="news-list">
+    <li>
+      <time datetime="2026-09">09/2026</time>
+      <p>I am on the <strong>job market</strong> and looking for full-time positions.</p>
+    </li>
+    <li>
+      <time datetime="2026-08">08/2026</time>
+      <p><strong>Be My Ears (Pheme)</strong> is accepted by <strong>UIST 2026</strong>.</p>
+    </li>
+    <li>
+      <time datetime="2026-01">01/2026</time>
+      <p><strong>Ultrasonic In-Ear Detection for Earbuds</strong> is accepted by <strong>ICASSP 2026</strong>.</p>
+    </li>
+  </ol>
+  <details class="news-earlier">
+    <summary>Earlier news</summary>
+    <ol class="news-list">
+      <li>
+        <time datetime="2025-06">06/2025</time>
+        <p>Interned at <strong>Bosch</strong> in Sunnyvale, CA, as a Sensing Hardware Research Engineer Intern.</p>
+      </li>
+      <li>
+        <time datetime="2025-06">06/2025</time>
+        <p>Attended the 40th <strong>Sensors Converge Expo</strong> in Santa Clara.</p>
+      </li>
+      <li>
+        <time datetime="2025-05">05/2025</time>
+        <p>Selected as a <strong>MobiSys 2025 Rising Star</strong>.</p>
+      </li>
+      <li>
+        <time datetime="2025-05">05/2025</time>
+        <p><strong>LeakyFeeder</strong> is accepted by <strong>SenSys 2025</strong> (Best Paper Award Nominee).</p>
+      </li>
+      <li>
+        <time datetime="2025-01">01/2025</time>
+        <p>Our group visited Senegal, focusing on low-power, low-cost devices for underserved communities.</p>
+      </li>
+      <li>
+        <time datetime="2024-11">11/2024</time>
+        <p><strong>Asclepius</strong> won the <strong>Best Paper Award</strong> at MobiCom 2024.</p>
+      </li>
+      <li>
+        <time datetime="2024-11">11/2024</time>
+        <p>Vision paper “Towards Next-Generation Human Computer Interface Based On Earables” accepted by <strong>IEEE Pervasive Computing</strong>.</p>
+      </li>
+      <li>
+        <time datetime="2024-03">03/2024</time>
+        <p><strong>EarVoice</strong> is accepted by <strong>MobiSys 2024</strong>.</p>
+      </li>
+      <li>
+        <time datetime="2024-01">01/2024</time>
+        <p><strong>MAF</strong> is accepted by <strong>CHI 2024</strong>.</p>
+      </li>
+      <li>
+        <time datetime="2023-11">11/2023</time>
+        <p><strong>Asclepius</strong> is accepted by <strong>MobiCom 2024</strong>.</p>
+      </li>
+      <li>
+        <time datetime="2022-10">10/2022</time>
+        <p>Two posters are accepted by <strong>SenSys 2022</strong>.</p>
+      </li>
+    </ol>
+  </details>
 
 </div>

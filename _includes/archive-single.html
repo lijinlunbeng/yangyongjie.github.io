@@ -12,7 +12,13 @@
   {% assign title = post.title %}
 {% endif %}
 
-<article class="pub-card{% if post.venue_short == "UIST ’26" %} pub-card--featured{% endif %}" itemscope itemtype="http://schema.org/CreativeWork">
+<article class="pub-card{% if post.thumb %} pub-card--media{% endif %}{% if post.venue_short == "UIST ’26" %} pub-card--featured{% endif %}" itemscope itemtype="http://schema.org/CreativeWork">
+  {% if post.thumb %}
+    <button type="button" class="figure-zoom pub-thumb" data-full="{{ post.thumb | relative_url }}" aria-label="Enlarge photograph: {{ post.thumb_alt }}">
+      <img src="{{ post.thumb | relative_url }}" alt="{{ post.thumb_alt }}" width="{{ post.thumb_width }}" height="{{ post.thumb_height }}" loading="lazy">
+    </button>
+    <div>
+  {% endif %}
   <div class="pub-card__top">
     {% if post.venue_short %}
       <span class="pub-venue">{{ post.venue_short }}</span>
@@ -50,5 +56,8 @@
       {% if post.slidesurl %}<a href="{{ post.slidesurl }}" target="_blank" rel="noopener noreferrer">Slides</a>{% endif %}
       {% if post.demourl %}{% if post.paperurl or post.slidesurl %} · {% endif %}<a href="{{ post.demourl }}" target="_blank" rel="noopener noreferrer">Hear samples and see the demo</a>{% endif %}
     </p>
+  {% endif %}
+  {% if post.thumb %}
+    </div>
   {% endif %}
 </article>
