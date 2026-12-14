@@ -8,10 +8,9 @@ redirect_from:
 
 {% include base_path %}
 
-<div class="cv-container">
+<div class="cv-container" markdown="0">
   <h1>Curriculum Vitae</h1>
-  <p>You can view or download my full CV below:</p>
-  <a href="{{ site.url }}{{ site.baseurl }}/files/resume.pdf" class="btn btn-primary" target="_blank" style="text-decoration: none; font-weight: bold;">
-    📄 Download CV (PDF)
-  </a>
+  <p>The preview and the download use the same file.</p>
+  <p><a href="{{ '/files/resume.pdf' | relative_url }}" class="btn btn--primary">Download CV (PDF)</a></p>
+  <iframe class="cv-preview" title="Curriculum vitae preview" src="{{ '/files/resume.pdf' | relative_url }}"></iframe>
 </div>

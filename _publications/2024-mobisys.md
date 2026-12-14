@@ -5,4 +5,5 @@ conference: "ACM MobiSys 2024, Tokyo, Japan, June 2024"
 venue_short: "MobiSys ’24"
 category: conference
 date: 2024-06-01
+paperurl: "https://doi.org/10.1145/3643832.3661890"
 ---

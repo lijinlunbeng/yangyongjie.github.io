@@ -20,6 +20,9 @@
     {% if post.award %}
       <span class="pub-chip pub-chip--award">{{ post.award }}</span>
     {% endif %}
+    {% if post.status %}
+      <span class="pub-chip pub-chip--new">{{ post.status }}</span>
+    {% endif %}
   </div>
 
   <h3 class="archive__item-title" itemprop="headline">
@@ -40,11 +43,12 @@
     <p class="pub-meta">{{ post.conference }}</p>
   {% endif %}
 
-  {% if post.paperurl or post.slidesurl %}
+  {% if post.paperurl or post.slidesurl or post.demourl %}
     <p class="pub-meta">
-      {% if post.paperurl %}<a href="{{ post.paperurl }}" target="_blank">Paper</a>{% endif %}
+      {% if post.paperurl %}<a href="{{ post.paperurl }}" target="_blank" rel="noopener noreferrer">Paper</a>{% endif %}
       {% if post.paperurl and post.slidesurl %} · {% endif %}
-      {% if post.slidesurl %}<a href="{{ post.slidesurl }}" target="_blank">Slides</a>{% endif %}
+      {% if post.slidesurl %}<a href="{{ post.slidesurl }}" target="_blank" rel="noopener noreferrer">Slides</a>{% endif %}
+      {% if post.demourl %}{% if post.paperurl or post.slidesurl %} · {% endif %}<a href="{{ post.demourl }}" target="_blank" rel="noopener noreferrer">Hear samples and see the demo</a>{% endif %}
     </p>
   {% endif %}
 </article>

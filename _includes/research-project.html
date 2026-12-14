@@ -1,0 +1,62 @@
+<article class="study">
+  <div class="study__meta">
+    <span class="study__name">{{ include.project.name }}</span>
+    <span class="study__venue">{{ include.project.venue }}</span>
+    {% if include.project.marks %}
+      {% for mark in include.project.marks %}
+        <span class="study__mark">{{ mark }}</span>
+      {% endfor %}
+    {% endif %}
+  </div>
+  <h4 class="study__question">{{ include.project.question }}</h4>
+  <div class="study__insight">
+    {{ include.project.insight | markdownify }}
+  </div>
+  {% if include.project.links %}
+    <p class="study__links">
+      {% for link in include.project.links %}
+        {% unless forloop.first %}<span aria-hidden="true"> · </span>{% endunless %}
+        <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.label }}</a>
+      {% endfor %}
+    </p>
+  {% endif %}
+  <details class="study__details">
+    <summary>Method and evaluation</summary>
+    <div class="study__body">
+      {{ include.project.method | markdownify }}
+      {{ include.project.evidence | markdownify }}
+      {% if include.project.note %}
+        {{ include.project.note | markdownify }}
+      {% endif %}
+      {% if include.project.principle %}
+        <figure class="principle" data-principle>
+          <svg class="principle__svg" viewBox="0 0 280 456" width="280" height="456" role="img" aria-labelledby="asclepius-principle-title asclepius-principle-desc">
+            <title id="asclepius-principle-title">Asclepius signal path</title>
+            <desc id="asclepius-principle-desc">The path moves from the speaker diaphragm to an analog front end, then spectral recovery, then waveform refinement.</desc>
+            <g class="principle__step">
+              <rect x="24" y="8" width="232" height="72" rx="10"></rect>
+              <text x="140" y="40" text-anchor="middle">Speaker diaphragm</text>
+            </g>
+            <path class="principle__arrow" d="M140 84 V108"></path>
+            <g class="principle__step">
+              <rect x="24" y="112" width="232" height="72" rx="10"></rect>
+              <text x="140" y="154" text-anchor="middle">Analog front end</text>
+            </g>
+            <path class="principle__arrow" d="M140 188 V212"></path>
+            <g class="principle__step">
+              <rect x="24" y="216" width="232" height="72" rx="10"></rect>
+              <text x="140" y="258" text-anchor="middle">Spectral recovery</text>
+            </g>
+            <path class="principle__arrow" d="M140 292 V316"></path>
+            <g class="principle__step">
+              <rect x="24" y="320" width="232" height="72" rx="10"></rect>
+              <text x="140" y="362" text-anchor="middle">Waveform refinement</text>
+            </g>
+          </svg>
+          <button type="button" class="principle__pause" aria-pressed="false">Pause</button>
+          <figcaption>Principle only. Recorded heart sounds are on the project page, not played here.</figcaption>
+        </figure>
+      {% endif %}
+    </div>
+  </details>
+</article>

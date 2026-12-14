@@ -6,4 +6,5 @@ venue_short: "SenSys ’25"
 category: conference
 date: 2025-05-01
 award: "Best Paper Award Nominee"
+paperurl: "https://doi.org/10.1145/3715014.3722054"
 ---

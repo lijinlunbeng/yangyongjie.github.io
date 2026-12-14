@@ -1,0 +1,27 @@
+<section id="prototypes" class="prototypes">
+  <h2>Research &amp; Prototypes</h2>
+  <p class="prototypes__lead">Wearable AI sensing for health, interaction, and personalized assistance. Each project starts from an observation, then a method, then the comparison used to test it.</p>
+
+  {% for org in site.data.research.orgs %}
+    <header class="study-org">
+      <h3>{{ org.name }}</h3>
+      <p>{{ org.meta }}</p>
+    </header>
+    {% for project in org.projects %}
+      {% include research-project.html project=project %}
+    {% endfor %}
+  {% endfor %}
+
+  <h3 class="prototypes__hardware">Hardware Prototypes</h3>
+  {% for project in site.data.research.hardware %}
+    {% include research-project.html project=project %}
+  {% endfor %}
+
+  <h3 class="prototypes__hardware">With the hardware</h3>
+  <figure class="field-photo">
+    <button type="button" class="figure-zoom" data-full="{{ '/images/field/icassp-poster.jpg' | relative_url }}" aria-label="Enlarge the ICASSP poster photo">
+      <img src="{{ '/images/field/icassp-poster.jpg' | relative_url }}" alt="Yongjie Yang standing beside the ICASSP poster for ultrasonic in-ear detection. The poster shows the earbud prototype." width="1600" height="1200" loading="lazy">
+    </button>
+    <figcaption>ICASSP. The poster presents the ultrasonic in-ear earbud prototype.</figcaption>
+  </figure>
+</section>

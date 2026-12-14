@@ -1,0 +1,92 @@
+orgs:
+  - name: Bosch Research
+    meta: Research Intern · Sunnyvale, CA · May–Nov 2025
+    projects:
+      - name: Ultrasonic In-Ear Detection
+        venue: ICASSP 2026
+        marks:
+          - First author
+        question: How can a wearable tell an ear canal from a pocket?
+        insight: |
+          A proximity sensor can register both as covered. In 400 measurements on an artificial ear, I found that changes in fit made echo strength unreliable. The shape of the ear canal offered a more distinctive cue. It acts as a waveguide, creating a pattern of resonances.
+        method: |
+          I proposed probing the acoustic channel with complementary Golay sequences to resolve those resonances in a short measurement. I paired the probe with a two-stream CNN that learns from the magnitude and phase of the response.
+        evidence: |
+          On two held-out ear molds, accuracy rose from **86.0% with magnitude alone to 96.5% with both features**. Those percentages come from this separate ear-mold test. They compare a magnitude-only model with one that also uses phase. They are not a result of the 400-measurement loudness analysis, a proximity sensor, or a loudness threshold.
+        links:
+          - label: Paper
+            url: https://doi.org/10.1109/ICASSP55912.2026.11464707
+  - name: University of Pittsburgh
+    meta: Research Assistant · Jan 2022–Present
+    projects:
+      - name: Krotos
+        venue: SenSys 2027
+        marks:
+          - Accepted
+          - Co-first author
+        question: How can a wearable tell whether a car is approaching?
+        insight: |
+          A car moving toward you and one moving away can trigger the same sound label. A request like “alert me when a car approaches” also specifies how the sound should change over time.
+        method: |
+          I proposed using an LLM once per request to select acoustic tests. An audio model finds candidate intervals, then the detector checks the original signal for evidence such as a sustained rise in energy. A small neural network adjusts each threshold to the event and the background noise.
+        evidence: |
+          Across **50 non-speech requests**, adaptive thresholds reduced the false-positive rate from **43.8% to 14.0%** compared with fixed thresholds. Recall was **84.6%** in both conditions.
+        note: |
+          The approaching car is one example of a temporal test. The language model runs once to configure that request. Later checks stay on the acoustic signal. The rates above summarize all 50 non-speech requests. They are not a ranging or approach-direction result for cars alone.
+      - name: Pheme
+        venue: UIST 2026
+        question: When someone says “listen for my order,” which announcement should trigger an alert?
+        insight: |
+          A café contains many voices, and an order announcement might be for someone else. We found that audio language models can verify isolated sounds more reliably than mixtures of overlapping sources.
+        method: |
+          I co-developed a method that turns a listener’s request into prompts for source separation. It then checks the isolated sounds against the original request, including the words spoken in an announcement.
+        evidence: |
+          On **528 audio clips at +5 dB SNR**, detection accuracy rose from **72.7%** when the model heard the original mix to **82.2%** with Pheme.
+        links:
+          - label: Paper
+            url: https://doi.org/10.1145/3830398.3830640
+      - name: Asclepius
+        venue: MobiCom 2024
+        marks:
+          - Best Paper Award
+        question: Can a wearable recover heart sounds far from the chest?
+        insight: |
+          Heart vibrations travel through body tissue to the ear, but the path weakens the signal and distorts its timing and frequency content. A miniature speaker can sense those vibrations because its diaphragm also converts motion into voltage.
+        method: |
+          I co-developed a low-noise interface to preserve the weak signal. We then used a two-stage reconstruction method. One network restores the spectrogram, and the other refines the waveform.
+        evidence: |
+          We compared the reconstructed heart sounds with chest stethoscope recordings from **30 volunteers**.
+        principle: true
+        links:
+          - label: Paper
+            url: https://doi.org/10.1145/3636534.3649366
+          - label: Hear samples and see the demo
+            url: https://asclepius-system.github.io/
+      - name: LeakyFeeder
+        venue: SenSys 2025
+        marks:
+          - Best Paper Nominee
+        question: How can one microphone recover a moving hand in 3D?
+        insight: |
+          Sound leaking from a wearable reflects off the hand. A single receiver can measure changes in distance, but echoes from several fingers overlap. The sequence of echoes carries information about motion, and hand anatomy limits the poses that are physically possible.
+        method: |
+          I proposed a temporal Transformer that maps echo sequences to 21 joint positions. A displacement loss captures finger motion, and inverse kinematics constrains the predicted poses.
+        evidence: |
+          Across **10 participants and six gestures**, **89% of joint estimates** fell within **3 cm** of the optical reference. The 89% figure is the share of keypoints inside that error bound. The optical device supplied reference joint positions for training and evaluation. Inference uses the microphone alone.
+        links:
+          - label: Paper
+            url: https://doi.org/10.1145/3715014.3722054
+
+hardware:
+  - name: EarVoice
+    venue: MobiSys 2024
+    question: How can a wearable distinguish its wearer’s voice from a nearby speaker?
+    insight: |
+      The wearer’s voice reaches a contact sensor through both air and body tissue. Nearby voices travel mainly through air.
+    method: |
+      We used low-frequency vibrations transmitted through the body to identify the wearer’s speech before forwarding audio for wake word recognition.
+    evidence: |
+      We evaluated the method with **23 participants and 13 pairs of wearable audio devices**.
+    links:
+      - label: Paper
+        url: https://doi.org/10.1145/3643832.3661890
