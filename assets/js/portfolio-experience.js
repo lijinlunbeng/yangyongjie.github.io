@@ -343,4 +343,145 @@
       if (isTidied) layoutTidy(); else layoutScatter();
     });
   }
+
+  /* 7. Resonant Acoustic-Trace Hero Name (standing-wave hover + travelling click pulse) */
+  var resonant = document.querySelector("[data-resonant-name]");
+  if (resonant && !reduceMotion) {
+    var enWrap = resonant.querySelector("[data-resonant-text]");
+    var zhWrap = resonant.querySelector("[data-resonant-zh]");
+    var trackEl = resonant.querySelector("[data-resonant-track]");
+    var pulseEl = resonant.querySelector("[data-resonant-pulse]");
+    var lineEl = resonant.querySelector(".ww-resonant__line");
+    var glyphNodes = [];
+
+    function splitIntoGlyphs(el, text) {
+      el.textContent = "";
+      Array.from(text).forEach(function (ch) {
+        var span = document.createElement("span");
+        span.className = ch === " " ? "ww-resonant__char ww-resonant__char--space" : "ww-resonant__char";
+        span.setAttribute("aria-hidden", "true");
+        span.textContent = ch === " " ? "\u00A0" : ch;
+        el.appendChild(span);
+        if (ch !== " ") glyphNodes.push({ el: span, y: 0, vy: 0, glow: 0 });
+      });
+    }
+
+    if (enWrap) splitIntoGlyphs(enWrap, enWrap.getAttribute("data-resonant-text") || enWrap.textContent);
+    if (zhWrap) splitIntoGlyphs(zhWrap, zhWrap.textContent.trim());
+
+    var pointerActive = false;
+    var pointerX = 0;
+    var waveOriginX = 0;
+    var waveStart = -1;
+    var nameRaf = 0;
+
+    function triggerTracePulse() {
+      if (!pulseEl) return;
+      pulseEl.classList.remove("is-firing");
+      void pulseEl.offsetWidth;
+      pulseEl.classList.add("is-firing");
+    }
+
+    function stepName(now) {
+      nameRaf = 0;
+      var activeEnergy = 0;
+      var waveAge = waveStart >= 0 ? (now - waveStart) / 1000 : -1;
+      if (waveAge > 1.35) {
+        waveStart = -1;
+        waveAge = -1;
+      }
+
+      glyphNodes.forEach(function (g) {
+        var rect = g.el.getBoundingClientRect();
+        var cx = rect.left + rect.width * 0.5;
+        var targetY = 0;
+        var targetGlow = 0;
+
+        if (pointerActive) {
+          var dx = cx - pointerX;
+          var env = Math.exp(-(dx * dx) / (2 * 64 * 64));
+          targetY -= env * 6.5;
+          targetGlow = Math.max(targetGlow, env);
+        }
+
+        if (waveAge >= 0) {
+          var dist = Math.abs(cx - waveOriginX);
+          var front = waveAge * 520;
+          var delta = dist - front;
+          var packet = Math.exp(-(delta * delta) / (2 * 56 * 56)) * Math.exp(-waveAge * 2.2);
+          var ripple = Math.cos(delta * 0.055) * packet;
+          targetY -= ripple * 9.5;
+          targetGlow = Math.max(targetGlow, Math.abs(packet) * 1.15);
+        }
+
+        var force = (targetY - g.y) * 0.24;
+        g.vy = (g.vy + force) * 0.72;
+        g.y += g.vy;
+        g.glow += (targetGlow - g.glow) * 0.22;
+
+        if (Math.abs(g.y) > 0.04 || Math.abs(g.vy) > 0.04 || g.glow > 0.02) {
+          activeEnergy += 1;
+          var scale = 1 + Math.min(0.04, g.glow * 0.036);
+          g.el.style.transform = "translate3d(0, " + g.y.toFixed(2) + "px, 0) scale(" + scale.toFixed(3) + ")";
+          if (g.glow > 0.08) {
+            var mix = Math.min(1, g.glow);
+            g.el.style.color = "color-mix(in srgb, var(--ww-ink) " + Math.round((1 - mix * 0.75) * 100) + "%, var(--ww-accent))";
+          } else {
+            g.el.style.removeProperty("color");
+          }
+        } else {
+          g.y = 0;
+          g.vy = 0;
+          g.glow = 0;
+          g.el.style.removeProperty("transform");
+          g.el.style.removeProperty("color");
+        }
+      });
+
+      if (pointerActive || waveAge >= 0 || activeEnergy > 0) {
+        nameRaf = window.requestAnimationFrame(stepName);
+      }
+    }
+
+    function wakeName() {
+      if (!nameRaf) nameRaf = window.requestAnimationFrame(stepName);
+    }
+
+    resonant.addEventListener("pointermove", function (event) {
+      if (event.pointerType !== "mouse") return;
+      pointerActive = true;
+      pointerX = event.clientX;
+      resonant.classList.add("is-excited");
+      if (trackEl && lineEl) {
+        var lr = lineEl.getBoundingClientRect();
+        var rel = Math.max(0, Math.min(lr.width, event.clientX - lr.left));
+        trackEl.style.transform = "translate3d(" + rel.toFixed(1) + "px, 0, 0)";
+      }
+      wakeName();
+    }, { passive: true });
+
+    resonant.addEventListener("pointerleave", function () {
+      pointerActive = false;
+      resonant.classList.remove("is-excited");
+      wakeName();
+    });
+
+    resonant.addEventListener("click", function (event) {
+      waveOriginX = event.clientX || resonant.getBoundingClientRect().left;
+      waveStart = performance.now();
+      triggerTracePulse();
+      wakeName();
+    });
+
+    // Single gentle startup harmonic sweep right after the trace draws
+    window.setTimeout(function () {
+      var r = resonant.getBoundingClientRect();
+      if (r.width > 0) {
+        waveOriginX = r.left + 8;
+        waveStart = performance.now();
+        triggerTracePulse();
+        wakeName();
+      }
+    }, 380);
+  }
 })();
