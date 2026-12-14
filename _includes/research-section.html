@@ -1,10 +1,9 @@
-<section id="prototypes" class="prototypes">
-  <h2>Research &amp; Prototypes</h2>
-  <p class="prototypes__lead">Wearable AI sensing for health, interaction, and personalized assistance. Each project starts from an observation, then a method, then the comparison used to test it.</p>
+<div id="prototypes" class="prototypes">
+  <p class="prototypes__lead">I build wearable sensing systems for health, interaction, and personalized assistance. Each project below describes the design and how we tested it.</p>
 
   {% for org in site.data.research.orgs %}
     <header class="study-org">
-      <h3>{{ org.name }}</h3>
+      <h2>{{ org.name }}</h2>
       <p>{{ org.meta }}</p>
     </header>
     {% for project in org.projects %}
@@ -12,26 +11,9 @@
     {% endfor %}
   {% endfor %}
 
-  <h3 class="prototypes__hardware">Hardware Prototypes</h3>
+  <h2 class="prototypes__hardware">Hardware Prototypes</h2>
   {% for project in site.data.research.hardware %}
     {% include research-project.html project=project %}
   {% endfor %}
-
-</section>
-
-<section class="field-visit" id="senegal">
-  <h2>Research in the field</h2>
-  <p class="field-visit__lead">In January 2025 we visited Prof. Dame Diongue’s group at Gaston Berger University and demonstrated low-cost earable health sensing with local collaborators near Saint-Louis, including the Case de Santé de Lampsar. The visit was about accessible healthcare: bringing wearable sensing to the people and clinics who would use it.</p>
-  <div class="senegal-gallery">
-    <button type="button" class="figure-zoom" data-full="{{ '/images/field/senegal-field.jpg' | relative_url }}" aria-label="Enlarge the Senegal field demonstration photo">
-      <img src="{{ '/images/field/senegal-field.jpg' | relative_url }}" alt="Demonstrating earable health sensing systems near Saint-Louis, Senegal" width="1600" height="1200" loading="lazy">
-    </button>
-    <button type="button" class="figure-zoom" data-full="{{ '/images/field/senegal-collaborators.jpg' | relative_url }}" aria-label="Enlarge the photograph with collaborators at Gaston Berger University">
-      <img src="{{ '/images/field/senegal-collaborators.jpg' | relative_url }}" alt="Research visit with local collaborators at Gaston Berger University, Senegal" width="1100" height="733" loading="lazy">
-    </button>
-    <button type="button" class="figure-zoom" data-full="{{ '/images/field/senegal-clinic.jpg' | relative_url }}" aria-label="Enlarge the photograph outside the Case de Santé de Lampsar">
-      <img src="{{ '/images/field/senegal-clinic.jpg' | relative_url }}" alt="Group visit and health sensing demonstration outside the Case de Santé de Lampsar, Saint-Louis, Senegal" width="1100" height="825" loading="lazy">
-    </button>
-  </div>
-  <p class="senegal-caption">A field demonstration near Saint-Louis, collaborators at Gaston Berger University, and the group outside the Case de Santé de Lampsar. <a href="https://www.sci.pitt.edu/news/teaching-old-sensors-new-tricks-how-new-tech-empowers-healthcare" target="_blank" rel="noopener noreferrer">Pitt SCI: Teaching old sensors new tricks</a></p>
-</section>
+  <p><a href="{{ '/fieldwork/' | relative_url }}">See the Senegal fieldwork and photo gallery</a></p>
+</div>

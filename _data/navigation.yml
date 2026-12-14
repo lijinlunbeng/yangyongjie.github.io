@@ -6,10 +6,16 @@
 
 main:
   - title: "Research"
-    url: /#prototypes
+    url: /research/
 
   - title: "Publications"
     url: /publications/
+
+  - title: "Fieldwork"
+    url: /fieldwork/
+
+  - title: "Awards & News"
+    url: /updates/
 
   # - title: "Talks"
   #   url: /talks/    
