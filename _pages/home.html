@@ -31,13 +31,13 @@ redirect_from:
   </div>
 
   <figure class="workbench__feature">
-    <div class="workbench__label"><span>Live research demo</span><span>MobiCom ’24</span></div>
-    <button class="figure-zoom workbench__photo" type="button" data-full="{{ '/images/research/mobicom-live-demo.webp' | relative_url }}" aria-label="Enlarge the MobiCom live demo photo">
-      <img src="{{ '/images/research/mobicom-live-demo.webp' | relative_url }}" alt="Yongjie Yang showing a pair of headphones on stage while presenting Asclepius" width="738" height="477" fetchpriority="high">
+    <div class="workbench__label"><span>Research prototype</span><span>MobiCom ’24</span></div>
+    <button class="figure-zoom workbench__photo" type="button" data-full="{{ '/images/research/asclepius-demo-setup.webp' | relative_url }}" aria-label="Enlarge the Asclepius prototype setup">
+      <img src="{{ '/images/research/asclepius-demo-setup.webp' | relative_url }}" alt="Asclepius setup with headphones on a test fixture, an interface board, and a paired phone" width="800" height="379" fetchpriority="high">
     </button>
     <figcaption class="workbench__caption">
-      <span>Demonstrating <a href="{{ '/research/' | relative_url }}#asclepius">Asclepius</a> at ACM MobiCom 2024.</span>
-      <a class="workbench__source" href="{{ mobicom_post }}">Photo on LinkedIn</a>
+      <span><a href="{{ '/research/' | relative_url }}#asclepius">Asclepius</a>: a prototype for reconstructing heart sounds from headphone signals.</span>
+      <a class="workbench__source" href="{{ mobicom_post }}">Image source: LinkedIn</a>
     </figcaption>
   </figure>
 </header>
@@ -50,13 +50,13 @@ redirect_from:
   {% include gesture-demo.html %}
   <div class="work-selection__grid">
     <article class="work-preview">
-      <button class="figure-zoom work-preview__image work-preview__image--setup" type="button" data-full="{{ '/images/research/asclepius-demo-setup.webp' | relative_url }}" aria-label="Enlarge the Asclepius prototype setup">
-        <img src="{{ '/images/research/asclepius-demo-setup.webp' | relative_url }}" alt="Asclepius prototype showing headphones on an acoustic test fixture, the interface board, and a paired phone" width="800" height="379" loading="lazy">
+      <button class="figure-zoom work-preview__image work-preview__image--setup" type="button" data-full="{{ '/images/research/asclepius-pcb.webp' | relative_url }}" aria-label="Enlarge the Asclepius interface board">
+        <img src="{{ '/images/research/asclepius-pcb.webp' | relative_url }}" alt="Asclepius interface board with labeled audio input, output, and control connections" width="864" height="316" loading="lazy">
       </button>
       <p class="work-preview__meta">Pitt · MobiCom ’24 · Best Paper</p>
       <h3><a href="{{ '/research/' | relative_url }}#asclepius">Asclepius</a></h3>
       <p>I co-developed the low-noise interface. Our two-stage model reconstructs heart sounds, which we compared with stethoscope recordings from <strong>30 volunteers</strong>.</p>
-      <a class="work-preview__credit" href="{{ mobicom_post }}">Prototype photo source</a>
+      <a class="work-preview__credit" href="https://doi.org/10.1145/3636534.3649366">Interface board: Fig. 8 in the paper</a>
     </article>
     <article class="work-preview">
       <a class="work-preview__image work-preview__image--video" href="{{ pheme_post }}" aria-label="Watch the Pheme demo on LinkedIn">
