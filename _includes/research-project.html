@@ -1,4 +1,4 @@
-<article class="study{% if include.project.image %} study--split{% endif %}">
+<article class="study{% if include.project.image %} study--split{% endif %}"{% if include.project.id %} id="{{ include.project.id | escape }}"{% endif %}>
   <div class="study__copy">
   <div class="study__meta">
     <span class="study__name">{{ include.project.name }}</span>
@@ -63,8 +63,8 @@
   </div>
   {% if include.project.image %}
     <figure class="study__figure">
-      <button type="button" class="figure-zoom" data-full="{{ include.project.image | relative_url }}" aria-label="Enlarge photograph: {{ include.project.alt }}">
-        <img src="{{ include.project.image | relative_url }}" alt="{{ include.project.alt }}" width="{{ include.project.width }}" height="{{ include.project.height }}" loading="lazy">
+      <button type="button" class="figure-zoom" data-full="{{ include.project.image | relative_url }}" aria-label="Enlarge photograph: {{ include.project.alt | escape }}">
+        <img src="{{ include.project.image | relative_url }}" alt="{{ include.project.alt | escape }}" width="{{ include.project.width }}" height="{{ include.project.height }}" loading="lazy">
       </button>
       {% if include.project.caption %}
         <figcaption>{{ include.project.caption }}</figcaption>

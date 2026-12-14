@@ -6,4 +6,8 @@ venue_short: "MobiSys ’24"
 category: conference
 date: 2024-06-01
 paperurl: "https://doi.org/10.1145/3643832.3661890"
+thumb: "/images/research/earvoice-pcb.webp"
+thumb_alt: "Assembled EarVoice circuit board, from Fig. 13 of the MobiSys paper"
+thumb_width: 559
+thumb_height: 475
 ---

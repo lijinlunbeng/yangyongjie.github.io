@@ -1,54 +1,75 @@
 ---
 permalink: /
 excerpt: "Ph.D. candidate in Computer Science at the University of Pittsburgh, working on wearable AI sensing."
-layout: single
-author_profile: true
+layout: portfolio-home
+author_profile: false
 sitemap: false
 redirect_from:
   - /about/
   - /about.html
 ---
 
-<div class="home">
-  <header class="home-intro">
-    <h1 class="home-title">Wearable AI sensing</h1>
-    <p class="home-lead">I build wearables that interpret sound to recover heart sounds, track 3D hand motion, and recognize events described in everyday language.</p>
-    <p class="home-bio">I’m Yongjie Yang, a Ph.D. candidate in Computer Science at the <a href="https://www.cs.pitt.edu/">University of Pittsburgh</a>, advised by <a href="https://shanggdlk.github.io/">Prof. Longfei Shangguan</a> and working closely with <a href="https://tachen-cs.github.io/">Dr. Tao Chen</a>. I expect to graduate in May 2027.</p>
-    <p class="home-availability">Seeking full-time Research Scientist and Research Engineer roles.</p>
-    <ul class="home-contact" aria-label="CV and contact links">
-      <li><a href="{{ '/files/resume.pdf' | relative_url }}">Download CV</a></li>
+{% assign earvoice = site.data.research.hardware | first %}
+{% assign pitt = site.data.research.orgs | last %}
+{% assign asclepius = pitt.projects | where: "id", "asclepius" | first %}
+
+<header class="workbench">
+  <div class="workbench__intro">
+    <div class="workbench__identity">
+      <img src="{{ '/images/yongjie_profile_photo.jpg' | relative_url }}" alt="" width="56" height="56">
+      <p><strong>Yongjie Yang <span lang="zh-Hans">杨永杰</span></strong><br>Computer Science Ph.D. candidate · University of Pittsburgh</p>
+    </div>
+    <h1 class="workbench__title">I build wearables<br class="workbench__break"> that listen.</h1>
+    <p class="workbench__lead">I combine acoustic hardware and machine learning to recover heart sounds, track hand motion in 3D, and help people notice the sounds they care about.</p>
+    <p class="workbench__bio">At <a href="https://www.cs.pitt.edu/">Pitt</a>, I’m advised by <a href="https://shanggdlk.github.io/">Prof. Longfei Shangguan</a> and work closely with <a href="https://tachen-cs.github.io/">Dr. Tao Chen</a>. I expect to graduate in May 2027 and am seeking full-time research scientist and research engineer roles.</p>
+    <ul class="workbench__links" aria-label="CV and contact links">
+      <li><a class="workbench__cv" href="{{ '/files/resume.pdf' | relative_url }}">Download CV</a></li>
       <li><a href="{{ site.author.googlescholar | escape }}">Google Scholar</a></li>
       <li><a href="mailto:yoy28@pitt.edu">Email</a></li>
       <li><a href="https://www.linkedin.com/in/yongjie-yang-60b427183/">LinkedIn</a></li>
+      <li><a href="https://github.com/{{ site.author.github }}">GitHub</a></li>
     </ul>
-  </header>
+  </div>
 
-  <nav class="home-directory" aria-label="Portfolio">
-    <ul>
-      <li id="prototypes">
-        <a href="{{ '/research/' | relative_url }}">
-          <strong>Research &amp; Prototypes</strong>
-          <span>Wearable systems, hardware, and experimental results</span>
-        </a>
-      </li>
-      <li id="publications">
-        <a href="{{ '/publications/' | relative_url }}">
-          <strong>Publications</strong>
-          <span>Conference papers, journal articles, and demos</span>
-        </a>
-      </li>
-      <li id="senegal">
-        <a href="{{ '/fieldwork/' | relative_url }}">
-          <strong>Fieldwork</strong>
-          <span>Low-cost sensing and community collaboration in Senegal</span>
-        </a>
-      </li>
-      <li id="awards">
-        <a href="{{ '/updates/' | relative_url }}">
-          <strong>Awards &amp; News</strong>
-          <span id="news">Research recognition and recent updates</span>
-        </a>
-      </li>
-    </ul>
-  </nav>
-</div>
+  <figure class="workbench__hardware">
+    <div class="workbench__label"><span>Hardware prototype</span><span>MobiSys ’24</span></div>
+    <button class="figure-zoom workbench__photo" type="button" data-full="{{ earvoice.image | relative_url }}" aria-label="Enlarge the EarVoice circuit board photograph">
+      <img src="{{ earvoice.image | relative_url }}" alt="{{ earvoice.alt | escape }}" width="{{ earvoice.width }}" height="{{ earvoice.height }}" fetchpriority="high">
+    </button>
+    <figcaption class="workbench__caption">
+      <a href="{{ '/research/' | relative_url }}#earvoice"><strong>EarVoice</strong> <span aria-hidden="true">→</span></a>
+      <span>A four-layer board detects the wearer’s speech before forwarding audio. Photo: EarVoice paper, Fig. 13.</span>
+    </figcaption>
+  </figure>
+</header>
+
+<section class="work-selection" id="prototypes" aria-labelledby="selected-work-title">
+  <div class="work-selection__heading">
+    <h2 id="selected-work-title">Research &amp; Prototypes</h2>
+    <a href="{{ '/research/' | relative_url }}">All projects <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="work-selection__grid">
+    <article class="work-preview">
+      <a class="work-preview__image work-preview__image--board" href="{{ '/research/' | relative_url }}#asclepius" aria-label="Read the Asclepius case study">
+        <img src="{{ asclepius.image | relative_url }}" alt="{{ asclepius.alt | escape }}" width="{{ asclepius.width }}" height="{{ asclepius.height }}" loading="lazy">
+      </a>
+      <p class="work-preview__meta">Pitt · MobiCom ’24 · Best Paper</p>
+      <h3><a href="{{ '/research/' | relative_url }}#asclepius">Asclepius</a></h3>
+      <p>I co-developed a low-noise interface to recover heart sounds through earphones. We compared the reconstructions against chest stethoscope recordings from <strong>30 volunteers</strong>.</p>
+    </article>
+    <article class="work-preview">
+      <a class="work-preview__image work-preview__image--poster" href="{{ '/research/' | relative_url }}#ultrasonic-in-ear" aria-label="Read the ultrasonic in-ear detection case study">
+        <img src="{{ '/images/research/icassp-poster-preview.webp' | relative_url }}" alt="Yongjie Yang with the ICASSP poster showing the ultrasonic earbud prototype" width="960" height="720" loading="lazy">
+      </a>
+      <p class="work-preview__meta">Bosch Research · ICASSP ’26 · First author</p>
+      <h3><a href="{{ '/research/' | relative_url }}#ultrasonic-in-ear">Ultrasonic in-ear detection</a></h3>
+      <p>I proposed a way to probe ear-canal resonances. On two held-out ear molds, adding phase to magnitude features raised accuracy from <strong>86.0% to 96.5%</strong>.</p>
+    </article>
+  </div>
+</section>
+
+<nav class="work-index" aria-label="More from the portfolio">
+  <a id="publications" href="{{ '/publications/' | relative_url }}"><strong>Publications</strong><span>Papers and demos</span></a>
+  <a id="senegal" href="{{ '/fieldwork/' | relative_url }}"><strong>Fieldwork</strong><span>Low-cost wearable sensing in Senegal</span></a>
+  <a id="awards" href="{{ '/updates/' | relative_url }}"><strong>Awards &amp; News</strong><span id="news">Recognition and recent updates</span></a>
+</nav>
