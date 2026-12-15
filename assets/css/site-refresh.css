@@ -833,9 +833,74 @@ body.lightbox-open {
   }
 }
 
+.yy-probe-readout {
+  position: fixed;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px 2px 6px;
+  border-radius: 999px;
+  background: rgba(16, 22, 30, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 6px 16px -6px rgba(10, 16, 24, 0.42);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #f3f7fb;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 9999;
+  animation: yy-readout-float 920ms cubic-bezier(0.18, 0.9, 0.28, 1) forwards;
+}
+
+.yy-probe-readout__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  flex: none;
+  background: #2dd4bf;
+}
+
+.yy-probe-readout--ohm .yy-probe-readout__dot {
+  background: #e2a256;
+}
+
+.yy-probe-readout--amp .yy-probe-readout__dot {
+  background: #6ee7b7;
+}
+
+.yy-probe-readout--freq .yy-probe-readout__dot {
+  background: #5eead4;
+}
+
+@keyframes yy-readout-float {
+  0% {
+    transform: translate3d(0, 4px, 0) scale(0.92);
+    opacity: 0;
+  }
+  16% {
+    transform: translate3d(0, -2px, 0) scale(1);
+    opacity: 1;
+  }
+  72% {
+    transform: translate3d(0, -13px, 0) scale(1);
+    opacity: 0.94;
+  }
+  100% {
+    transform: translate3d(0, -21px, 0) scale(0.97);
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .yy-sonar-ring,
-  .yy-sonar-ping {
+  .yy-sonar-ping,
+  .yy-probe-readout {
     display: none;
   }
 }
