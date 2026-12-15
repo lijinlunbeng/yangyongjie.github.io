@@ -237,6 +237,7 @@
 
 .ww-hero__kicker {
   text-transform: uppercase;
+  line-height: 1.55;
   letter-spacing: 0.09em;
   color: var(--ww-accent);
   font-weight: 600;
