@@ -735,30 +735,46 @@ body.lightbox-open {
   }
 }
 
-/* Precision Oscilloscope Probe cursor & subtle ultrasonic sonar feedback */
+/* Precision Multimeter Probe cursor across the entire site + energized contact state */
 @media (hover: hover) and (pointer: fine) {
-  html a,
-  html a *,
-  html area[href],
-  html button:not(.bench-card),
-  html button:not(.bench-card) *,
-  html summary,
-  html summary *,
-  html [role="link"],
-  html [role="link"] *,
-  html [role="button"]:not(.bench-card),
-  html [role="button"]:not(.bench-card) *,
-  html [data-resonant-name],
-  html [data-resonant-name] *,
-  html .ww-filter__btn,
-  html .ww-media-switch button,
-  html .bench-pill,
-  html .bench-inspector__close,
-  html .figure-zoom,
-  html .figure-zoom * {
-    cursor: url("../images/cursor-probe.png") 1 1, pointer;
-    cursor: -webkit-image-set(url("../images/cursor-probe.png") 1x, url("../images/cursor-probe-2x.png") 2x) 1 1, pointer;
-    cursor: image-set(url("../images/cursor-probe.png") 1x, url("../images/cursor-probe-2x.png") 2x) 1 1, pointer;
+  html,
+  html body {
+    cursor: url("../images/cursor-probe.png") 1 1, default;
+    cursor: -webkit-image-set(url("../images/cursor-probe.png") 1x, url("../images/cursor-probe-2x.png") 2x) 1 1, default;
+    cursor: image-set(url("../images/cursor-probe.png") 1x, url("../images/cursor-probe-2x.png") 2x) 1 1, default;
+  }
+
+  html body a,
+  html body a *,
+  html body area[href],
+  html body button:not(.bench-card),
+  html body button:not(.bench-card) *,
+  html body summary,
+  html body summary *,
+  html body [role="link"],
+  html body [role="link"] *,
+  html body [role="button"]:not(.bench-card),
+  html body [role="button"]:not(.bench-card) *,
+  html body [data-resonant-name],
+  html body [data-resonant-name] *,
+  html body .ww-filter__btn,
+  html body .ww-media-switch button,
+  html body .bench-pill,
+  html body .bench-inspector__close,
+  html body .figure-zoom,
+  html body .figure-zoom *,
+  html body .news-earlier summary {
+    cursor: url("../images/cursor-probe-active.png") 1 1, pointer;
+    cursor: -webkit-image-set(url("../images/cursor-probe-active.png") 1x, url("../images/cursor-probe-active-2x.png") 2x) 1 1, pointer;
+    cursor: image-set(url("../images/cursor-probe-active.png") 1x, url("../images/cursor-probe-active-2x.png") 2x) 1 1, pointer;
+  }
+
+  html body input[type="text"],
+  html body input[type="search"],
+  html body input[type="email"],
+  html body textarea,
+  html body [contenteditable="true"] {
+    cursor: text;
   }
 }
 
