@@ -1,6 +1,6 @@
 ---
 permalink: /
-excerpt: "Yongjie Yang co-designs hardware and software for sensing and interactive systems."
+excerpt: "Yongjie Yang is a CS Ph.D. candidate specializing in wearable sensing, multi-modal AI systems, and intelligent human–computer interfaces."
 layout: portfolio-home
 author_profile: false
 sitemap: false
@@ -42,12 +42,12 @@ redirect_from:
           <span class="ww-resonant__via ww-resonant__via--end"></span>
         </span>
       </h1>
-      <p class="ww-hero__statement">I co-design hardware and software for interactive sensing systems.</p>
+      <p class="ww-hero__statement">I build end-to-end wearable sensing systems, from custom analog circuits to human-subject evaluation.</p>
     </div>
 
     <div class="ww-hero__copy">
-      <p>I am a Computer Science Ph.D. candidate at the <a href="https://www.cs.pitt.edu/">University of Pittsburgh</a>, advised by <a href="https://shanggdlk.github.io/">Prof. Longfei Shangguan</a> and working closely with <a href="https://tachen-cs.github.io/">Dr. Tao Chen</a>. My work spans custom analog &amp; PCB prototyping, signal processing, machine learning, and human-centered evaluation.</p>
-      <p>Previously, I was a Research Intern at <strong>Bosch Research</strong> in Sunnyvale, where I prototyped ultrasonic in-ear detection for earbuds. Across healthcare, spatial gestures, and context-aware audio, I focus on turning everyday wearables into reliable, human-ready interfaces.</p>
+      <p>I am a Computer Science Ph.D. candidate at the <a href="https://www.cs.pitt.edu/">University of Pittsburgh</a>, advised by <a href="https://shanggdlk.github.io/">Prof. Longfei Shangguan</a>, specializing in wearable sensing, multi-modal AI systems, and intelligent human–computer interfaces. I build end-to-end sensing systems, from custom analog circuits and PCB prototypes to digital signal processing, deep learning, multi-modal models, and human-subject evaluation.</p>
+      <p>I have first-author publications at CHI, SenSys, and ICASSP, a MobiCom Best Paper Award, and seven U.S. patent applications. Previously, I was a Research Intern at <strong>Bosch Research</strong> in Sunnyvale, where I built an ultrasonic wear-state sensing prototype for earbuds.</p>
       <p>I expect to graduate in <strong>May 2027</strong> and am seeking full-time <strong>Research Scientist</strong> and <strong>Research Engineer</strong> roles.</p>
     </div>
 
@@ -87,7 +87,7 @@ redirect_from:
 
   <div class="ww-project-list">
     {% for project in site.data.home_projects %}
-      <article class="ww-project-row" data-project-row data-tags="{{ project.tags }}" data-reveal>
+      <article class="ww-project-row{% unless project.image %} ww-project-row--text{% endunless %}" data-project-row data-tags="{{ project.tags }}" data-reveal>
         <div class="ww-project-row__info">
           <div class="ww-project-row__eyebrow">
             <span class="ww-mono">{{ project.year }} / {{ project.category_label }}</span>
@@ -113,6 +113,7 @@ redirect_from:
           </div>
         </div>
 
+        {% if project.image %}
         <div class="ww-project-row__media" {% if project.alt_image %}data-media-switcher{% endif %}>
           <figure class="ww-work-figure">
             <button
@@ -152,6 +153,7 @@ redirect_from:
             </figcaption>
           </figure>
         </div>
+        {% endif %}
       </article>
     {% endfor %}
   </div>

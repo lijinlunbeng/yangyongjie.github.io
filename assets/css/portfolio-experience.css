@@ -716,6 +716,10 @@
   display: none;
 }
 
+.ww-project-row--text {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .ww-project-row:hover {
   background: rgba(255, 255, 255, 0.34);
   border-inline-color: rgba(20, 25, 32, 0.08);

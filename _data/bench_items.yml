@@ -24,7 +24,7 @@
   alt: "Asclepius custom interface circuit board with labeled input, output, and control signal."
   width: 864
   height: 316
-  note: "Custom two-layer low-noise analog front end with adjustable impedance to preserve faint in-ear cardiac signals."
+  note: "An analog PCB matches sensor impedance to preserve weak cardiac vibrations from each user’s heart sound."
   link: /research/#asclepius
   link_label: "Read MobiCom paper"
   x: 36
@@ -34,14 +34,14 @@
 
 - id: bench-earvoice-pcb
   code: "HW-03"
-  name: "EarVoice 4-Layer PCB"
+  name: "EarVoice ESP32 PCB"
   category: "hardware"
   venue: "Fig. 13 · ACM MobiSys ’24"
   image: /images/research/earvoice-pcb.webp
   alt: "Four-layer EarVoice PCB dongle with wireless module and audio jacks."
   width: 559
   height: 475
-  note: "On-device four-layer PCB dongle that gates speech locally so only the wearer’s voice triggers the assistant."
+  note: "The ESP32 PCB detects body-conducted vocal vibrations to identify the wearer’s speech."
   link: /research/#earvoice
   link_label: "View EarVoice"
   x: 78
@@ -58,7 +58,7 @@
   alt: "Yongjie Yang presenting the Ultrasonic In-Ear Detection poster at IEEE ICASSP 2026."
   width: 1600
   height: 1200
-  note: "Presenting ultrasonic Golay-sequence in-ear detection developed during my Bosch Research internship (96.5% on held-out ear molds)."
+  note: "Intelligent wear-state sensing for earbuds, developed during the Bosch Research internship (96.5% on two held-out ear molds)."
   link: /research/#ultrasonic-in-ear
   link_label: "View Bosch project"
   x: 8
@@ -92,7 +92,7 @@
   alt: "LeakyFeeder Fig. 1 illustrating in-air gesture control around ANC earbuds."
   width: 1200
   height: 608
-  note: "Temporal Transformer mapping single-microphone FMCW echoes to 21 3D hand joints (89% PCK@3 cm across 10 users)."
+  note: "Camera-free 3D hand tracking on Pixel Buds: 2.71 cm mean per-joint error and 89% PCK@3cm across 10 participants."
   link: /research/#leakyfeeder
   link_label: "View LeakyFeeder"
   x: 76
@@ -109,9 +109,9 @@
   alt: "MAF CHI 2024 figure showing SAW and LSAW propagation and gesture spectrograms."
   width: 1200
   height: 414
-  note: "Measured touch and approach spectrograms from bone-conduction surface and leaky acoustic waves (92% across 22 users)."
-  link: /publications/
-  link_label: "View Publications"
+  note: "Face and near-face gestures from bone-conduction earphones: 92% accuracy across 10 gestures and 22 participants."
+  link: /research/#maf
+  link_label: "View MAF"
   x: 35
   y: 72
   w: 295

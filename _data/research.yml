@@ -2,43 +2,106 @@ orgs:
   - name: Bosch Research
     meta: Research Intern · Sunnyvale, CA · May–Nov 2025
     projects:
-      - name: Ultrasonic In-Ear Detection
+      - name: Intelligent Wear-State Sensing for Earbuds
         id: ultrasonic-in-ear
         venue: ICASSP 2026
         marks:
           - First author
-        question: How can a wearable tell an ear canal from a pocket?
+        question: How can earbuds tell actual in-ear placement from a hand, a pocket, or another nearby object?
         insight: |
-          A proximity sensor can register both as covered. In 400 measurements on an artificial ear, I found that changes in fit made echo strength unreliable. The shape of the ear canal offered a more distinctive cue. It acts as a waveguide, creating a pattern of resonances.
+          Proximity sensors can treat a hand or pocket as an ear. In 400 controlled measurements, I characterized how earbud fit changes the acoustic response. The ear canal acts as a waveguide and produces a distinctive pattern of resonances.
         method: |
-          I proposed probing the acoustic channel with complementary Golay sequences to resolve those resonances in a short measurement. I paired the probe with a two-stream CNN that learns from the magnitude and phase of the response.
+          I built an end-to-end ultrasonic sensing prototype spanning physical signal characterization, waveform design, acoustic channel estimation, and neural classification. I proposed a complementary Golay sequence probe to capture those ear-canal responses, then trained a dual-stream CNN that jointly learns magnitude and phase.
         evidence: |
-          On two held-out ear molds, accuracy rose from **86.0% with magnitude alone to 96.5% with both features**. Those percentages come from this separate ear-mold test. They compare a magnitude-only model with one that also uses phase. They are not a result of the 400-measurement loudness analysis, a proximity sensor, or a loudness threshold.
+          On two held-out ear molds, detection accuracy rose from **86.0% to 96.5%**.
         image: /images/field/icassp-poster.jpg
         alt: Conference photograph of the ICASSP poster for the ultrasonic in-ear earbud prototype.
-        caption: ICASSP. The poster presents the ultrasonic in-ear earbud prototype.
+        caption: ICASSP 2026 poster for the ultrasonic in-ear earbud prototype.
         width: 1600
         height: 1200
         links:
           - label: Paper
             url: https://doi.org/10.1109/ICASSP55912.2026.11464707
   - name: University of Pittsburgh
-    meta: Research Assistant · Jan 2022–Present
+    meta: Research Assistant · Pittsburgh, PA · Jan 2022–Present
     projects:
       - name: Krotos
+        id: krotos
         venue: SenSys 2027
         marks:
           - Accepted
-          - Co-first author
-        question: How can a wearable tell whether a car is approaching?
+          - First author
+        question: How can a wearable assistant tell whether a heard event actually matters to the user?
         insight: |
-          A car moving toward you and one moving away can trigger the same sound label. A request like “alert me when a car approaches” also specifies how the sound should change over time.
+          Enable wearable AI assistants to understand not just what users hear, but whether an event matters to them. For example, an approaching vehicle and one driving away can share the same sound label.
         method: |
-          I proposed using an LLM once per request to select acoustic tests. An audio model finds candidate intervals, then the detector checks the original signal for evidence such as a sustained rise in energy. A small neural network adjusts each threshold to the event and the background noise.
+          I developed an end-to-end auditory monitoring system that translates natural-language requests into executable acoustic detection and verification tasks. An LLM-guided reasoning framework selects temporal acoustic tests once per request, and later verification runs directly on sensor signals. Neural threshold adaptation accommodates changing acoustic environments.
         evidence: |
-          Across **50 non-speech requests**, adaptive thresholds reduced the false-positive rate from **43.8% to 14.0%** compared with fixed thresholds. Recall was **84.6%** in both conditions.
-        note: |
-          The approaching car is one example of a temporal test. The language model runs once to configure that request. Later checks stay on the acoustic signal. The rates above summarize all 50 non-speech requests. They are not a ranging or approach-direction result for cars alone.
+          Across **50 user-specified non-speech requests**, false-positive rates fell from **43.8% to 14.0%** while recall stayed at **84.6%**.
+      - name: MAF
+        id: maf
+        venue: CHI 2024
+        marks:
+          - First author
+        question: How can the face and the space around it become a wearable input surface?
+        insight: |
+          Commodity bone-conduction earphones create acoustic waves that propagate along the face and radiate into the surrounding air, so touch and contactless gestures can control a wearable device.
+        method: |
+          I built an end-to-end gesture sensing system on commodity bone-conduction earphones. A signal processing and deep learning pipeline detects, segments, and recognizes subtle hand-to-face interactions with a convolutional recurrent neural network.
+        evidence: |
+          MAF reached **92% recognition accuracy** across **10 gestures and 22 participants** with user-independent cross-validation, and was evaluated for robustness to device repositioning, body movement, speech, and ambient noise.
+        image: /images/research/maf-fig1.jpg
+        alt: MAF CHI 2024 diagram and spectrograms of surface and leaky acoustic waves.
+        caption: SAW/LSAW propagation and measured gesture spectrograms. ACM CHI 2024.
+        width: 1200
+        height: 414
+        links:
+          - label: Paper
+            url: https://doi.org/10.1145/3613904.3642437
+      - name: LeakyFeeder
+        id: leakyfeeder
+        venue: SenSys 2025
+        marks:
+          - First author
+          - Best Paper Nominee
+        question: How can everyday earbuds track a hand in 3D without a camera?
+        insight: |
+          Users can interact with wearable devices through mid-air hand gestures without cameras or additional motion sensors. Sound leaking from the earbud reflects off the hand and is captured by a single microphone.
+        method: |
+          I built an end-to-end acoustic hand-tracking system on Google Pixel Buds, integrating ultrasonic signal generation, single-microphone echo sensing, and synchronized optical ground-truth collection. A temporal Transformer with anatomical constraints reconstructs 3D motion of 21 hand joints from one-dimensional acoustic ranging signals.
+        evidence: |
+          Across **10 participants and six gestures**, mean per-joint position error was **2.71 cm**, and **89%** of joint estimates fell within 3 cm of the optical reference (**PCK@3cm**).
+        image: /images/research/leakyfeeder-fig1.jpg
+        alt: Figure 1 from the LeakyFeeder SenSys 2025 paper illustrating in-air gesture control and hand pose reconstruction.
+        caption: In-air gesture control and 3D hand reconstruction. Fig. 1 of the SenSys 2025 paper.
+        width: 1200
+        height: 608
+        links:
+          - label: Paper
+            url: https://doi.org/10.1145/3715014.3722054
+      - name: Asclepius
+        id: asclepius
+        venue: MobiCom 2024
+        marks:
+          - Second author
+          - Best Paper Award
+        question: How can everyday earphones make remote cardiac auscultation accessible?
+        insight: |
+          Everyday earphones can let clinicians listen to a patient’s heart sounds during a virtual healthcare visit. The speaker diaphragm can also sense the weak cardiac vibrations that travel through the body.
+        method: |
+          I co-developed an end-to-end physiological sensing system that repurposes earphone speaker diaphragms as cardiac vibration sensors, and co-designed a low-noise analog front-end PCB with adaptive impedance matching. A two-stage encoder-decoder pipeline restores distorted cardiac spectrograms and reconstructs time-domain heart-sound waveforms.
+        evidence: |
+          We collected and validated the system on **6.7 GB** of physiological recordings from **30 participants and 12 pairs of earphones**, using chest stethoscopes as ground truth and leave-one-subject-out cross-validation.
+        image: /images/research/asclepius-pcb.webp
+        alt: Asclepius circuit board connected to earphones, with the input and output labeled.
+        caption: Analog PCB with adaptive impedance matching. Photo from Fig. 8 of the MobiCom paper.
+        width: 864
+        height: 316
+        links:
+          - label: Paper
+            url: https://doi.org/10.1145/3636534.3649366
+          - label: Hear samples and see the demo
+            url: https://asclepius-system.github.io/
       - name: Pheme
         id: pheme
         venue: UIST 2026
@@ -59,48 +122,6 @@ orgs:
             url: https://doi.org/10.1145/3830398.3830640
           - label: Demo video
             url: https://www.linkedin.com/posts/yongjie-yang-60b427183_pheme-uist2026-hci-activity-7514387832497463297-CVQk
-      - name: Asclepius
-        id: asclepius
-        venue: MobiCom 2024
-        marks:
-          - Best Paper Award
-        question: Can a wearable recover heart sounds far from the chest?
-        insight: |
-          Heart vibrations travel through body tissue to the ear, but the path weakens the signal and distorts its timing and frequency content. A miniature speaker can sense those vibrations because its diaphragm also converts motion into voltage.
-        method: |
-          I co-developed a low-noise interface to preserve the weak signal. We then used a two-stage reconstruction method. One network restores the spectrogram, and the other refines the waveform.
-        evidence: |
-          We compared the reconstructed heart sounds with chest stethoscope recordings from **30 volunteers**.
-        image: /images/research/asclepius-pcb.webp
-        alt: Asclepius circuit board connected to earphones, with the input and output labeled.
-        caption: Asclepius’s low-noise interface with adjustable impedance. Photo from Fig. 8 of the MobiCom paper.
-        width: 864
-        height: 316
-        links:
-          - label: Paper
-            url: https://doi.org/10.1145/3636534.3649366
-          - label: Hear samples and see the demo
-            url: https://asclepius-system.github.io/
-      - name: LeakyFeeder
-        id: leakyfeeder
-        venue: SenSys 2025
-        marks:
-          - Best Paper Nominee
-        question: How can one microphone recover a moving hand in 3D?
-        insight: |
-          Sound leaking from a wearable reflects off the hand. A single receiver can measure changes in distance, but echoes from several fingers overlap. The sequence of echoes carries information about motion, and hand anatomy limits the poses that are physically possible.
-        method: |
-          I proposed a temporal Transformer that maps echo sequences to 21 joint positions. A displacement loss captures finger motion, and inverse kinematics constrains the predicted poses.
-        evidence: |
-          Across **10 participants and six gestures**, **89% of joint estimates** fell within **3 cm** of the optical reference. The 89% figure is the share of keypoints inside that error bound. The optical device supplied reference joint positions for training and evaluation. Inference uses the microphone alone.
-        image: /images/research/leakyfeeder-fig1.jpg
-        alt: Figure 1 from the LeakyFeeder SenSys 2025 paper illustrating in-air gesture control and hand pose reconstruction.
-        caption: In-air gesture control and 3D hand reconstruction. Fig. 1 of the SenSys 2025 paper.
-        width: 1200
-        height: 608
-        links:
-          - label: Paper
-            url: https://doi.org/10.1145/3715014.3722054
 
 hardware:
   - name: EarVoice
@@ -108,14 +129,14 @@ hardware:
     venue: MobiSys 2024
     question: How can a wearable distinguish its wearer’s voice from a nearby speaker?
     insight: |
-      The wearer’s voice reaches a contact sensor through both air and body tissue. Nearby voices travel mainly through air.
+      The ESP32 PCB detects body-conducted vocal vibrations to identify the wearer’s speech.
     method: |
       We used low-frequency vibrations transmitted through the body to identify the wearer’s speech before forwarding audio for wake word recognition.
     evidence: |
       We evaluated the method with **23 participants and 13 pairs of wearable audio devices**.
     image: /images/research/earvoice-pcb.webp
-    alt: Assembled EarVoice four-layer circuit board with the wireless module and two audio jacks.
-    caption: The four-layer EarVoice dongle processes speech locally. Detail from Fig. 13 of the MobiSys paper.
+    alt: Assembled EarVoice ESP32 circuit board with the wireless module and two audio jacks.
+    caption: ESP32 PCB that detects body-conducted vocal vibrations. Detail from Fig. 13 of the MobiSys paper.
     width: 559
     height: 475
     links:
