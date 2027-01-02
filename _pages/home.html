@@ -63,14 +63,42 @@ redirect_from:
     </div>
   </div>
 
-  <figure class="ww-hero__portrait">
-    <button class="figure-zoom ww-frame ww-frame--hero" type="button" data-full="{{ '/images/field/icassp-poster.jpg' | relative_url }}" aria-label="Enlarge photograph of Yongjie Yang presenting at IEEE ICASSP 2026">
-      <img src="{{ '/images/field/icassp-poster.jpg' | relative_url }}" alt="Yongjie Yang presenting the Ultrasonic In-Ear Detection poster at IEEE ICASSP 2026" width="1600" height="1200" fetchpriority="high">
-    </button>
+  <figure class="ww-hero__portrait" data-research-film>
+    <div class="ww-frame ww-frame--hero">
+      <video class="ww-film" width="1920" height="1080" muted playsinline loop controls preload="metadata"
+             poster="{{ '/assets/video/wearable-ai-sensing.jpg' | relative_url }}"
+             src="{{ '/assets/video/wearable-ai-sensing.mp4' | relative_url }}"
+             aria-label="Yongjie Yang — Wearable AI Sensing" aria-describedby="film-description">
+        <a href="{{ '/assets/video/wearable-ai-sensing.mp4' | relative_url }}">Watch the research film</a>
+      </video>
+      <div class="ww-film-bar" hidden>
+        <button type="button" data-play aria-label="Play">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+            <path data-start d="M6 4l13 8-13 8z"/>
+            <path data-stop d="M5 4h5v16H5zm9 0h5v16h-5z"/>
+          </svg>
+        </button>
+        <input type="range" min="0" max="28.5" step="0.1" value="0" aria-label="Playback position" aria-valuetext="0 seconds">
+        <button type="button" data-sound>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9h4l5-4v14l-5-4H3z"/>
+            <path data-muted d="m16 10 5 5m0-5-5 5"/>
+            <path data-audible d="M16 9q3 3 0 6m3-9q6 6 0 12"/>
+          </svg>
+          <span>Unmute</span>
+        </button>
+        <button type="button" data-expand aria-label="Full screen">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/>
+          </svg>
+        </button>
+      </div>
+    </div>
     <figcaption class="ww-caption">
-      <span>IEEE ICASSP 2026 · Presenting Ultrasonic In-Ear Detection</span>
-      <a href="{{ '/research/' | relative_url }}#ultrasonic-in-ear">Bosch Research × Pitt ↗</a>
+      <span>Wearable AI Sensing · 28.5 s</span>
+      <a href="{{ '/research/' | relative_url }}">Explore research ↗</a>
     </figcaption>
+    <span id="film-description" class="sr-only">A research film with instrumental music and no narration. EarVoice identifies the wearer's speech through body vibrations. Asclepius captures heart sounds with earphones. LeakyFeeder tracks 21 hand joints in 3D. The ICASSP 2026 project uses ultrasound to detect whether an earbud is in the ear.</span>
   </figure>
 </section>
 

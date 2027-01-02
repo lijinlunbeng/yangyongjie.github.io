@@ -572,6 +572,72 @@
   max-width: 30rem;
 }
 
+.ww-film {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #f8f7f4;
+}
+
+.ww-film-bar:not([hidden]) {
+  display: flex;
+  align-items: center;
+  padding: 0 0.2rem;
+  border-top: 1px solid var(--ww-rule-soft);
+  background: #f9fbfb;
+  color: var(--ww-ink);
+}
+
+.ww-film-bar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  gap: 0.35rem;
+  padding: 0 0.4rem;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: 600 0.82rem/1 var(--ww-sans);
+  cursor: pointer;
+}
+
+.ww-film-bar button:hover,
+.ww-film-bar [data-sound] {
+  color: var(--ww-accent);
+}
+
+.ww-film-bar svg {
+  width: 18px;
+  height: 18px;
+}
+
+.ww-film-bar input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: 32px;
+  margin: 0 0.35rem 0 0.1rem;
+  padding: 0;
+  accent-color: var(--ww-accent);
+  cursor: pointer;
+}
+
+.ww-film-bar :focus-visible {
+  outline: 2px solid var(--ww-accent);
+  outline-offset: -3px;
+}
+
+.ww-film-bar [aria-label="Play"] [data-stop],
+.ww-film-bar [aria-label="Pause"] [data-start],
+.ww-film-bar [data-sound][aria-label="Unmute"] [data-audible],
+.ww-film-bar [data-sound][aria-label="Mute"] [data-muted] {
+  display: none;
+}
+
 .ww-frame--work {
   display: flex;
   align-items: center;
@@ -1281,7 +1347,17 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .ww-hero {
+    row-gap: 1.55rem;
+  }
+
+  .ww-hero__lead {
+    display: contents;
+  }
+
   .ww-hero__portrait {
+    grid-row: 2;
+    margin: 0;
     align-items: flex-start;
   }
 

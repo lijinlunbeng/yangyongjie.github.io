@@ -485,3 +485,84 @@
     }, 380);
   }
 })();
+
+/* Keep controls outside the frame so the burned-in captions stay visible. */
+(function () {
+  var film = document.querySelector("[data-research-film]");
+  if (!film) return;
+  var video = film.querySelector("video");
+  var bar = film.querySelector(".ww-film-bar");
+  var play = bar.querySelector("[data-play]");
+  var audio = bar.querySelector("[data-sound]");
+  var expand = bar.querySelector("[data-expand]");
+  var seek = bar.querySelector("input");
+  var motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function sync() {
+    play.setAttribute("aria-label", video.paused ? "Play" : "Pause");
+    var soundAction = video.muted ? "Unmute" : "Mute";
+    audio.setAttribute("aria-label", soundAction);
+    audio.querySelector("span").textContent = soundAction;
+  }
+
+  function start() {
+    video.play().catch(sync);
+  }
+
+  function toggle() {
+    if (video.paused) start();
+    else video.pause();
+  }
+
+  function fullscreenControls() {
+    video.controls = document.fullscreenElement === video || !!video.webkitDisplayingFullscreen;
+  }
+
+  video.controls = false;
+  video.muted = true;
+  bar.hidden = false;
+  sync();
+  play.addEventListener("click", toggle);
+  video.addEventListener("click", function () {
+    if (!video.controls) toggle();
+  });
+  audio.addEventListener("click", function () {
+    video.muted = !video.muted;
+    if (!video.muted && video.paused) start();
+    sync();
+  });
+  ["play", "pause", "volumechange"].forEach(function (event) {
+    video.addEventListener(event, sync);
+  });
+  video.addEventListener("loadedmetadata", function () {
+    seek.max = video.duration;
+  });
+  video.addEventListener("timeupdate", function () {
+    seek.value = video.currentTime;
+    seek.setAttribute("aria-valuetext", video.currentTime.toFixed(1) + " seconds");
+  });
+  seek.addEventListener("input", function () {
+    video.currentTime = Number(seek.value);
+  });
+  expand.addEventListener("click", function () {
+    if (video.requestFullscreen && document.fullscreenEnabled) {
+      video.requestFullscreen().catch(function () { window.open(video.src, "_blank", "noopener"); });
+    } else if (video.webkitEnterFullscreen) {
+      video.webkitEnterFullscreen();
+    } else {
+      window.open(video.src, "_blank", "noopener");
+    }
+  });
+  document.addEventListener("fullscreenchange", fullscreenControls);
+  video.addEventListener("webkitbeginfullscreen", fullscreenControls);
+  video.addEventListener("webkitendfullscreen", fullscreenControls);
+  if (motion.addEventListener) {
+    motion.addEventListener("change", function () {
+      if (motion.matches) video.pause();
+    });
+  }
+  if (!motion.matches) {
+    video.autoplay = true;
+    start();
+  }
+})();
