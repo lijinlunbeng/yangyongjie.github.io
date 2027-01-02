@@ -11,6 +11,20 @@
     window.addEventListener("scroll", syncHeader, { passive: true });
   }
 
+  // Recheck the menu when web fonts load or the overflow button takes up space.
+  var nav = document.querySelector(".is-home .greedy-nav");
+  if (nav && window.ResizeObserver && typeof window.updateNav === "function") {
+    var visibleLinks = nav.querySelector(".visible-links");
+    var menuButton = nav.querySelector("button");
+    var menuSize = new ResizeObserver(function () {
+      if (visibleLinks.offsetWidth + menuButton.offsetWidth > nav.clientWidth) {
+        window.requestAnimationFrame(window.updateNav);
+      }
+    });
+    menuSize.observe(visibleLinks);
+    menuSize.observe(menuButton);
+  }
+
   /* 2. Living ambient light stage (subtle cursor + scroll drift) */
   var stage = document.querySelector("[data-ambient-stage]");
   if (stage && !reduceMotion) {
@@ -496,6 +510,7 @@
   var audio = bar.querySelector("[data-sound]");
   var expand = bar.querySelector("[data-expand]");
   var seek = bar.querySelector("input");
+  var elapsed = bar.querySelector(".ww-film-time");
   var motion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   function sync() {
@@ -537,12 +552,19 @@
   video.addEventListener("loadedmetadata", function () {
     seek.max = video.duration;
   });
+  function showPosition() {
+    var seconds = Math.floor(seek.valueAsNumber);
+    seek.style.setProperty("--played", (100 * seek.valueAsNumber / seek.max) + "%");
+    seek.setAttribute("aria-valuetext", seek.value + " seconds");
+    if (elapsed) elapsed.textContent = Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
+  }
   video.addEventListener("timeupdate", function () {
     seek.value = video.currentTime;
-    seek.setAttribute("aria-valuetext", video.currentTime.toFixed(1) + " seconds");
+    showPosition();
   });
   seek.addEventListener("input", function () {
-    video.currentTime = Number(seek.value);
+    video.currentTime = seek.valueAsNumber;
+    showPosition();
   });
   expand.addEventListener("click", function () {
     if (video.requestFullscreen && document.fullscreenEnabled) {

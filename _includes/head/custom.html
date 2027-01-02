@@ -29,8 +29,8 @@
 <link rel="stylesheet" href="{{ '/assets/css/site-refresh.css' | relative_url }}"/>
 <script src="{{ '/assets/js/site-cursor.js' | relative_url }}" defer></script>
 {% if page.url == '/' or page.url == '/bench/' %}
-<link rel="stylesheet" href="{{ '/assets/css/portfolio-experience.css' | relative_url }}">
-<script src="{{ '/assets/js/portfolio-experience.js' | relative_url }}" defer></script>
+<link rel="stylesheet" href="{{ '/assets/css/portfolio-experience.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<script src="{{ '/assets/js/portfolio-experience.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 {% endif %}
 
 
